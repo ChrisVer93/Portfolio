@@ -1,3 +1,7 @@
+# S008
+
+[Native cell field representation](Task_S008_Native_Cell_Field_Report.html): actual checked per-cell vector reconstruction, direct native trace identity, saved JSON/offline viewer, exact source/per-line explanations and real evidence.
+
 # S007
 
 [Native higher-order pilot](Task_S007_Native_Order_Report.html): bounded actual native space selection, original defaults, transactional guards, matched-mesh physical comparisons, field-sampling limits, every changed executable line and actual evidence.
