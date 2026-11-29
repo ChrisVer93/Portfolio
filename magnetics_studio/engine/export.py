@@ -72,6 +72,7 @@ def report_html(result):
         summary['adaptive'] = result['adaptive']
     if result.get('ac'):  #: Apply the following export additions only to actual AC results; ordinary static exports retain their schema.
         summary['ac'] = result['ac']  #: Keep source phasors, port definitions, average power and physical balance in the offline report summary.
+    if result.get('native_recovery'):summary['native_recovery']={k:v for k,v in result['native_recovery'].items() if k not in ('weighted_mismatch_J','comparison_order0_weighted_mismatch_J')}  #: Include actual recovery method/order/status/budget/normalization in offline summaries while full per-cell arrays remain in embedded/exported JSON.
     values = {'DATA':json.dumps(result,allow_nan=False).replace('<','\\u003c'),
               'NAME':html.escape(result['project']['name']),
               'SUMMARY':html.escape(json.dumps(summary,indent=2)),
