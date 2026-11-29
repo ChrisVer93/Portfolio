@@ -1,3 +1,7 @@
+# S009
+
+[Native recovery comparison](Task_S009_Native_Recovery_Report.html): bounded matching-order HCurl diagnostic, explicit quadrature/resource/zero-energy behavior, actual counterexample and field preservation, exhaustive source/equations/logs.
+
 # S008
 
 [Native cell field representation](Task_S008_Native_Cell_Field_Report.html): actual checked per-cell vector reconstruction, direct native trace identity, saved JSON/offline viewer, exact source/per-line explanations and real evidence.

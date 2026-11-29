@@ -1,7 +1,7 @@
 {
   "reference_release": "Maxwell 2026 R1",
   "scope": "stationary magnetics; motion deferred",
-  "implementation_release": "0.9.37",
+  "implementation_release": "0.9.38",
   "inventory_complete": false,
   "note": "Initial register; full release-specific combination audit is still pending. No feature is declared Maxwell-equivalent without reference evidence.",
   "features": [
@@ -314,6 +314,11 @@
       "id": "native_cell_polynomial_representation",
       "status": "implemented_internally_verified_limited",
       "evidence_or_next": "S008: affine native3D orders2/3 local vector polynomials in JSON/volume/offlineHTML;19440cell checks,108native/JS vectors with explicit one-sided trace identity. Original summaries/slices/CSV/VTK centroid-sampled. No higher-order adaptation, curved-cell or physical accuracy qualification. Final46module261pass22skip independent source audit passed; actual Windows frozen polynomial and Pages checks passed. Full physical/Maxwell/clean-Windows qualification pending."
+    },
+    {
+      "id": "native_matching_order_recovery_diagnostic",
+      "status": "implemented_internally_verified_limited",
+      "evidence_or_next": "S009: separate HCurl2/3 Set recovery with matched quadrature6/8, bounded45k recoveryDOFs, per-cell mismatch JSON/Studies/offline summary. No marking/stopping use or certified error bound. Core ratio can increase; higher-order adaptation remains gated. Real budget omission retains solved fields; zero-energy quotient undefined. Final47module261pass25skip independent source audit; three new native methods pass separately. Actual frozen Windows recovery and Pages checks passed. No calibrated physical error bound or higher-order adaptation qualification."
     }
   ],
   "requirements_revision": "2026-11-22 user authorises development executable and GitHub preview now; final clean-Windows release/physical qualification requirements remain",
