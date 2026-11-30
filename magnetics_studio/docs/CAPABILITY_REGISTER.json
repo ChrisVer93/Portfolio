@@ -1,7 +1,7 @@
 {
   "reference_release": "Maxwell 2026 R1",
   "scope": "stationary magnetics; motion deferred",
-  "implementation_release": "0.9.38",
+  "implementation_release": "0.9.39",
   "inventory_complete": false,
   "note": "Initial register; full release-specific combination audit is still pending. No feature is declared Maxwell-equivalent without reference evidence.",
   "features": [
@@ -319,6 +319,11 @@
       "id": "native_matching_order_recovery_diagnostic",
       "status": "implemented_internally_verified_limited",
       "evidence_or_next": "S009: separate HCurl2/3 Set recovery with matched quadrature6/8, bounded45k recoveryDOFs, per-cell mismatch JSON/Studies/offline summary. No marking/stopping use or certified error bound. Core ratio can increase; higher-order adaptation remains gated. Real budget omission retains solved fields; zero-energy quotient undefined. Final47module261pass25skip independent source audit; three new native methods pass separately. Actual frozen Windows recovery and Pages checks passed. No calibrated physical error bound or higher-order adaptation qualification."
+    },
+    {
+      "id": "native_weighted_recovery_projection",
+      "status": "implemented_internally_verified_limited",
+      "evidence_or_next": "S010: same-space HCurl2/3 weighted mass projection, explicit quadrature6/8, separate12kDOF cap, residual/Pythagorean checks and complete cell JSON. No equilibration/error-bound/marking. Eight analytical manufactured-curl cases all underestimate actual error (effectivity0.650868\u20130.823723). Three actual production full-matrix cases include projection-only budget omission; physical/S009 whole-result identity preserved. Final source-bound regression:48independently completed modules,261passed,28optional native/CAD skips,zero failed/error/unverified; independent current-source audit passed. Separate native and DOM counts overlap discovery and are not summed. Actual source-specific Pages run46493408359 and Windows run46493408305 passed. Frozen Windows native order3 executes computed weighted projection with full mesh-aligned arrays, non-equilibrated scope and independently checked mass residual, retaining prior native adviser/cancel/export/invalid-pass/state-retention checks. Hosted-runner smoke is not clean Windows10/11 offline/noPythoninstalled qualification. Runtime commit2ce21d85ae4625b168123d2b527629dfc9278cdc has13matching runtime/build/test blobs,11existing blob guards and current-head lease,zero unrelated portfolio/LossLab changes. Release: https://github.com/ChrisVer93/Portfolio/releases/tag/magnetics-2ce21d85ae46. All4203protected prior files remain byte-identical."
     }
   ],
   "requirements_revision": "2026-11-22 user authorises development executable and GitHub preview now; final clean-Windows release/physical qualification requirements remain",

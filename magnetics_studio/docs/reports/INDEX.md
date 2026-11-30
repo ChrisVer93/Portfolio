@@ -1,3 +1,7 @@
+# Task S010 — weighted recovery projection and analytical calibration
+
+[Task_S010_Weighted_Projection_Report.html](Task_S010_Weighted_Projection_Report.html) · v0.9.39 · 30November2026. Complete214line/17file code disclosure; actual underestimating effectivity and projection-only limits retained. No certified-error/higher-order adaptation claim.
+
 # S009
 
 [Native recovery comparison](Task_S009_Native_Recovery_Report.html): bounded matching-order HCurl diagnostic, explicit quadrature/resource/zero-energy behavior, actual counterexample and field preservation, exhaustive source/equations/logs.
