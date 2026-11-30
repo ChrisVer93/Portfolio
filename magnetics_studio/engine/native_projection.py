@@ -1,0 +1,18 @@
+"""Bounded weighted HCurl mass projection; diagnostic only, not equilibration."""
+import math  #: Check actual integral and algebraic quantities before exporting a diagnostic.
+MAX_PROJECTION_DOFS=12000  #: Bound additional sparse mass assembly/factorisation separately from interpolation and field-solve budgets.
+
+
+def weighted_projection(ng,mesh,nu,field,energy,space,interpolated,quadrature):  #: Compare an energy-metric best fit with interpolation in the identical compatible space.
+    result=dict(method='weighted HCurl mass projection',recovery_order=space.globalorder,recovery_dofs=space.ndof,recovery_dof_limit=MAX_PROJECTION_DOFS,integration_order=quadrature,used_for_refinement=False,calibrated_error_bound=False,equilibrated=False)  #: Record the actual solve and explicitly exclude certified-error, equilibrium and marking claims.
+    if space.ndof>MAX_PROJECTION_DOFS:return dict(result,status='dof_budget_limit',relative_indicator=None,weighted_mismatch_J=None)  #: Omit only the extra projection before matrix/vector/factor allocation without downgrading a valid solved field.
+    u,v=space.TnT();dx=ng.dx(intrules={ng.ET.TET:ng.IntegrationRule(ng.ET.TET,order=quadrature)})  #: Use exactly the same tetrahedral quadrature for weighted mass, load and mismatch comparisons.
+    mass=ng.BilinearForm(space,symmetric=True);mass+=u*v/nu*dx;load=ng.LinearForm(space);load+=field*v/nu*dx  #: Assemble the positive scalar-material metric Mij=integral(phi_i dot phi_j/nu) and matching load.
+    mass.Assemble();load.Assemble();projected=ng.GridFunction(space)  #: Keep the recovery solve separate from the physical vector potential and original source forms.
+    projected.vec.data=mass.mat.Inverse(space.FreeDofs(),inverse='sparsecholesky')*load.vec  #: Solve the unconstrained compatible mass problem including gradient modes and free boundary traces.
+    residual=load.vec.CreateVector();residual.data=mass.mat*projected.vec-load.vec;relative_residual=ng.Norm(residual)/max(ng.Norm(load.vec),1e-30)  #: Independently recompute the projection equations rather than crediting factorisation alone.
+    errors=ng.Integrate((field-projected)*(field-projected)/nu,mesh,element_wise=True,order=quadrature);values=[float(errors[el.nr]) for el in mesh.Elements()]  #: Align genuine per-cell weighted mismatch integrals in joules with exported cell iteration.
+    total=sum(values);interpolation=float(ng.Integrate((field-interpolated)*(field-interpolated)/nu,mesh,order=quadrature));distance=float(ng.Integrate((projected-interpolated)*(projected-interpolated)/nu,mesh,order=quadrature))  #: Check minimisation against the retained Set field and its independent Pythagorean decomposition.
+    scale=max(interpolation,total,distance,float(ng.Integrate(field*field/nu,mesh,order=quadrature)),1e-30);defect=abs(interpolation-total-distance)/scale  #: Normalize against the field metric so exactly representable fields do not divide roundoff by roundoff.
+    if any(not math.isfinite(x) or x<0 for x in values) or relative_residual>1e-8 or defect>1e-7 or total>interpolation+1e-8*scale:raise RuntimeError('Native weighted projection consistency check failed')  #: Refuse corrupt diagnostics while preserving all original physical acceptance checks.
+    return dict(result,status='computed',relative_indicator=math.sqrt(total/(2*energy)) if energy>0 else None,weighted_mismatch_J=values,total_weighted_mismatch_J=total,normalization_energy_J=energy,algebraic_relative_residual=relative_residual,interpolation_weighted_mismatch_J=interpolation,projection_to_interpolation_J=distance,pythagorean_relative_defect=defect)  #: Export actual metric minimisation evidence without calling the projection an equilibrated field or an error bound.
