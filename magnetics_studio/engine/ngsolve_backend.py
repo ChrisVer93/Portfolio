@@ -186,6 +186,8 @@ def solve_native(project, options=None, matrix=True, progress=None):  #: Solve a
         if order:  #: Add only bounded higher-order diagnostics while leaving original order0 and planar results unchanged.
             from .native_recovery import matched_recovery  #: Load native recovery only in the isolated optional FEM worker.
             result['native_recovery']=matched_recovery(ng,mesh,nu,flux,energy,order,recovered,eta)  #: Export real order-matched H-minus-T recovery without changing legacy history, marking, stopping or any solved field.
+            from .native_residual import source_residual  #: Load optional source-aware strong/facet diagnostics only in the isolated higher-order spatial worker.
+            result['native_residual']=source_residual(ng,mesh,nu,flux,solution,gauge,energy,order)  #: Use actual H-minus-T and the original gauge term while leaving every solved field, source, matrix and prior recovery output intact.
             result['warnings'].append('Order-matched recovery is an uncalibrated diagnostic, not an error bound or refinement input. The legacy indicator/history is retained; higher-order solves remain single-pass. A recovery DOF limit may omit the additional diagnostic while preserving the solved field.')  #: Make method, resource and applicability limits visible in every higher-order result.
         if order:  #: Preserve actual within-cell field variation only for the qualified higher-order spatial spaces.
             from .cell_polynomial import capture  #: Keep native-independent reconstruction reusable by offline consumers.
