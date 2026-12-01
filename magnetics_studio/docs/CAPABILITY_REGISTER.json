@@ -1,7 +1,7 @@
 {
   "reference_release": "Maxwell 2026 R1",
   "scope": "stationary magnetics; motion deferred",
-  "implementation_release": "0.9.39",
+  "implementation_release": "0.9.40",
   "inventory_complete": false,
   "note": "Initial register; full release-specific combination audit is still pending. No feature is declared Maxwell-equivalent without reference evidence.",
   "features": [
@@ -324,6 +324,11 @@
       "id": "native_weighted_recovery_projection",
       "status": "implemented_internally_verified_limited",
       "evidence_or_next": "S010: same-space HCurl2/3 weighted mass projection, explicit quadrature6/8, separate12kDOF cap, residual/Pythagorean checks and complete cell JSON. No equilibration/error-bound/marking. Eight analytical manufactured-curl cases all underestimate actual error (effectivity0.650868\u20130.823723). Three actual production full-matrix cases include projection-only budget omission; physical/S009 whole-result identity preserved. Final source-bound regression:48independently completed modules,261passed,28optional native/CAD skips,zero failed/error/unverified; independent current-source audit passed. Separate native and DOM counts overlap discovery and are not summed. Actual source-specific Pages run46493408359 and Windows run46493408305 passed. Frozen Windows native order3 executes computed weighted projection with full mesh-aligned arrays, non-equilibrated scope and independently checked mass residual, retaining prior native adviser/cancel/export/invalid-pass/state-retention checks. Hosted-runner smoke is not clean Windows10/11 offline/noPythoninstalled qualification. Runtime commit2ce21d85ae4625b168123d2b527629dfc9278cdc has13matching runtime/build/test blobs,11existing blob guards and current-head lease,zero unrelated portfolio/LossLab changes. Release: https://github.com/ChrisVer93/Portfolio/releases/tag/magnetics-2ce21d85ae46. All4203protected prior files remain byte-identical."
+    },
+    {
+      "id": "native_source_aware_residual",
+      "status": "implemented_internally_verified_limited",
+      "evidence_or_next": "S011: bounded VectorL2 source-aware curl(H-T)+gauge and internal tangential-jump metrics,45kvectorDOF cap, explicit hK/face/nu/quadrature conventions, full per-cell JSON and Studies/offline summaries. No calibrated true-error bound, equilibration or marking; higher-order1pass retained. Three real native methods, independent analytical sign/source/interface checks, six actual full-matrix cases/natural cap outcomes and fixed-field omitted-T comparison passed. Full remaining-result/S009/S010 exact identity preserved. Final source-bound regression:49independently completed modules,261passed,31optional native/CAD skips,zero failed/error/unverified; independent current-source audit passed. Separate native/DOM/CLI counts overlap discovery and are not summed. Actual source-specific Pages run46723615436 and Windows run46723615440 passed. Exact frozen Windows order3 executes computed source-aware residual, H-minus-T/no-marking metadata and full volume/facet arrays; original native adviser/cancel/export/invalid-pass/state-retention checks remain. Hosted-runner smoke is not clean Windows10/11 offline/noPythoninstalled qualification. Runtime commit95b58d60e43e363a04bc5ee7aff67be13435bb22 has13matched runtime/build/test blobs,11existing blob guards and current-head lease,zero unrelated portfolio/LossLab changes. Release: https://github.com/ChrisVer93/Portfolio/releases/tag/magnetics-95b58d60e43e. All4349protected prior files remain byte-identical."
     }
   ],
   "requirements_revision": "2026-11-22 user authorises development executable and GitHub preview now; final clean-Windows release/physical qualification requirements remain",

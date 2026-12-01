@@ -1,3 +1,7 @@
+# Task S011 — source-aware curl / face residual
+
+[Task_S011_Source_Residual_Report.html](Task_S011_Source_Residual_Report.html) · v0.9.40 · 1December2026. Complete223line/17file disclosure; actual source/gauge/interface checks and residual-only limits. No error-bound/equilibration/higher-order marking qualification.
+
 # Task S010 — weighted recovery projection and analytical calibration
 
 [Task_S010_Weighted_Projection_Report.html](Task_S010_Weighted_Projection_Report.html) · v0.9.39 · 30November2026. Complete214line/17file code disclosure; actual underestimating effectivity and projection-only limits retained. No certified-error/higher-order adaptation claim.
