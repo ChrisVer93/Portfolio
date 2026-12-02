@@ -1,7 +1,7 @@
 {
   "reference_release": "Maxwell 2026 R1",
   "scope": "stationary magnetics; motion deferred",
-  "implementation_release": "0.9.40",
+  "implementation_release": "0.9.41",
   "inventory_complete": false,
   "note": "Initial register; full release-specific combination audit is still pending. No feature is declared Maxwell-equivalent without reference evidence.",
   "features": [
@@ -329,6 +329,11 @@
       "id": "native_source_aware_residual",
       "status": "implemented_internally_verified_limited",
       "evidence_or_next": "S011: bounded VectorL2 source-aware curl(H-T)+gauge and internal tangential-jump metrics,45kvectorDOF cap, explicit hK/face/nu/quadrature conventions, full per-cell JSON and Studies/offline summaries. No calibrated true-error bound, equilibration or marking; higher-order1pass retained. Three real native methods, independent analytical sign/source/interface checks, six actual full-matrix cases/natural cap outcomes and fixed-field omitted-T comparison passed. Full remaining-result/S009/S010 exact identity preserved. Final source-bound regression:49independently completed modules,261passed,31optional native/CAD skips,zero failed/error/unverified; independent current-source audit passed. Separate native/DOM/CLI counts overlap discovery and are not summed. Actual source-specific Pages run46723615436 and Windows run46723615440 passed. Exact frozen Windows order3 executes computed source-aware residual, H-minus-T/no-marking metadata and full volume/facet arrays; original native adviser/cancel/export/invalid-pass/state-retention checks remain. Hosted-runner smoke is not clean Windows10/11 offline/noPythoninstalled qualification. Runtime commit95b58d60e43e363a04bc5ee7aff67be13435bb22 has13matched runtime/build/test blobs,11existing blob guards and current-head lease,zero unrelated portfolio/LossLab changes. Release: https://github.com/ChrisVer93/Portfolio/releases/tag/magnetics-95b58d60e43e. All4349protected prior files remain byte-identical."
+    },
+    {
+      "id": "constant_current_known_error_calibration",
+      "status": "specific_benchmark_internally_verified",
+      "evidence_or_next": "S012: source-only homogeneous cube with polynomial Tz=J0*y, analytical Fourier energy/tail plus explicit floating allowance and independent double-series check. Eight actual p2/3 solves resolve global B-energy error and S009/S010/S011 effectivity; residual overestimates12.736\u201322.550, projection underestimates seven admitted cases, no general bound or marking. Native signed/material/length scaling passed. Reference math now included in final source fingerprint after relocation/requalification;49production engine files byte-identical except browser metadata. Final source-bound regression: 50 independently completed modules, 264 passed, 33 optional native/CAD skips, zero failed/error/unverified; independent working-source audit passed and analytical reference fingerprint verified. Five native-environment benchmark methods overlap discovery and are not summed. Source/build/test commit a794ad8077d42a17769d514cffd7a5a906179e28 was published with 11 matched blobs, 6 existing blob guards and current-head lease, zero unrelated portfolio/Loss Lab changes. New Pages/Windows runs have not appeared; current deployment and new development executable remain PENDING. Prior Pages run46724733760 and Windows run46723615440 succeeded for earlier S011 commits only. No clean Windows10/11 offline/no-Python-installed or commercial/Maxwell qualification is claimed. All4507 protected prior files and49 production engine files remain byte-identical. Follow up new-source CI before calling a new executable available."
     }
   ],
   "requirements_revision": "2026-11-22 user authorises development executable and GitHub preview now; final clean-Windows release/physical qualification requirements remain",

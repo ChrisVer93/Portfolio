@@ -1,3 +1,7 @@
+# Task S012 — known-error polynomial-current calibration
+
+[Task_S012_Known_Error_Calibration_Report.html](Task_S012_Known_Error_Calibration_Report.html) · v0.9.41 · 2December2026. Complete173line/11file disclosure; analytical reference and eight actual native error/effectivity cases. No general reliability or higher-order adaptation release.
+
 # Task S011 — source-aware curl / face residual
 
 [Task_S011_Source_Residual_Report.html](Task_S011_Source_Residual_Report.html) · v0.9.40 · 1December2026. Complete223line/17file disclosure; actual source/gauge/interface checks and residual-only limits. No error-bound/equilibration/higher-order marking qualification.
