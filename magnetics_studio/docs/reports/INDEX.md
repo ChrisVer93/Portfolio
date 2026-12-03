@@ -1,3 +1,7 @@
+# S013 / v0.9.42
+
+[Task S013 — layered interface known-error calibration](Task_S013_Layered_Interface_Calibration_Report.html): own positive Fourier transmission reference, actual two-material native meshes/field-error/diagnostic calibration, complete code/line explanations/patches/hashes/logs and current CI limits; source-only QA, no new production adaptation.
+
 # Task S012 — known-error polynomial-current calibration
 
 [Task_S012_Known_Error_Calibration_Report.html](Task_S012_Known_Error_Calibration_Report.html) · v0.9.41 · 2December2026. Complete173line/11file disclosure; analytical reference and eight actual native error/effectivity cases. No general reliability or higher-order adaptation release.
