@@ -1,3 +1,7 @@
+# S014 / v0.9.43
+
+[Task S014 — offline local-error calibration](Task_S014_Local_Error_Calibration_Report.html): actual same-cell Fourier reference/diagnostic subsets with separate spectral and quadrature sensitivity, native material-locator observation, full source/line explanations/patches/hashes/logs; no production refinement or certified local error bound.
+
 # S013 / v0.9.42
 
 [Task S013 — layered interface known-error calibration](Task_S013_Layered_Interface_Calibration_Report.html): own positive Fourier transmission reference, actual two-material native meshes/field-error/diagnostic calibration, complete code/line explanations/patches/hashes/logs and current CI limits; source-only QA, no new production adaptation.
