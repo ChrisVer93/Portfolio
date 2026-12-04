@@ -1,0 +1,9 @@
+"""Actual source-only local-reference calibration cases; not application refinement."""
+import json,sys  #: Preserve finite actual native observations without rewriting historical reports or results.
+from pathlib import Path  #: Resolve exact delivered source and a separate numbered evidence directory.
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))  #: Bind all reference and diagnostic imports to the delivered checkout.
+from tools.benchmark_local_current import run_case  #: Execute actual fitted FEM solves and checked local Fourier-reference integrations.
+D=ROOT/'sample_results/local_error_s014';D.mkdir(exist_ok=True);rows=[]  #: Keep new mesh/cell/error/selection evidence separate from protected preceding tasks.
+for contrast,order in [(20.,3),(2000.,2),(20.,2),(2000.,3)]:  #: Compare two materials and two actual approximation orders on independently generated100-cell meshes.
+    print('actual local calibration',contrast,order,flush=True);r=run_case(order,.4,contrast);name=f'contrast_{int(contrast)}_p{order}.json';(D/name).write_text(json.dumps(r,indent=2,allow_nan=False)+'\n')  #: Persist every actual numerical map only after physical/source/global-error and quadrature checks succeed.
+    row=dict(contrast=contrast,order=order,elements=r['elements'],true_relative_B_error=r['truth']['relative_B_energy_error'],quadrature_l1_relative_change=r['local_reference_levels'][-1]['cell_quadrature_l1_relative_change'],tail_norm_relative_to_true_error=r['local_reference_levels'][-1]['tail_norm_relative_to_true_error'],comparisons=r['comparisons'],result_file=name);rows.append(row);(D/'summary.json').write_text(json.dumps(dict(rows=rows,scope='Offline same-cell localization; no certified local bound or actual refinement'),indent=2)+'\n');print(json.dumps(row),flush=True)  #: Save exact case-specific error capture and uncertainty without claiming general diagnostic reliability.
