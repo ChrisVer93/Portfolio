@@ -1,3 +1,7 @@
+# S015 / v0.9.44
+
+[Task S015 — fixed-domain mesh dependence of local error capture](Task_S015_Local_Mesh_Study_Report.html): two fresh399tet native/reference cases and exact reused100tet evidence, full equations/source/line explanations/patches/hashes/logs, no higher-order marking or certified local bound.
+
 # S014 / v0.9.43
 
 [Task S014 — offline local-error calibration](Task_S014_Local_Error_Calibration_Report.html): actual same-cell Fourier reference/diagnostic subsets with separate spectral and quadrature sensitivity, native material-locator observation, full source/line explanations/patches/hashes/logs; no production refinement or certified local error bound.
