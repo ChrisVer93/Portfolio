@@ -1,3 +1,7 @@
+# S016 / v0.9.45
+
+[Task S016 — geometric corner singularity](Task_S016_Corner_Singularity_Report.html): exact polar harmonic, smooth angular energy/independent Green error identity, compatible full-space boundary lift, four real native cases, all133changed executable/declaration lines individually explained with complete code/patches/hashes/logs. No new application boundary or adaptive marking feature.
+
 # S015 / v0.9.44
 
 [Task S015 — fixed-domain mesh dependence of local error capture](Task_S015_Local_Mesh_Study_Report.html): two fresh399tet native/reference cases and exact reused100tet evidence, full equations/source/line explanations/patches/hashes/logs, no higher-order marking or certified local bound.
