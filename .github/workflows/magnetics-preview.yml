@@ -2,7 +2,7 @@ name: Magnetics Studio Windows preview
 on:
   push:
     branches: [main, magnetics-preview-r002]
-    paths: ['magnetics_studio/engine/**', 'magnetics_studio/web/**', 'magnetics_studio/tools/**', 'magnetics_studio/examples/**', 'magnetics_studio/data/**', 'magnetics_studio/studio.py', 'magnetics_studio/desktop_launcher.py', 'magnetics_studio/requirements-desktop.txt', 'magnetics_studio/tests/desktop_smoke.cjs', '.github/workflows/magnetics-preview.yml']
+    paths: ['magnetics_studio/engine/**', 'magnetics_studio/web/**', 'magnetics_studio/tools/**', 'magnetics_studio/examples/**', 'magnetics_studio/data/**', 'magnetics_studio/studio.py', 'magnetics_studio/desktop_launcher.py', 'magnetics_studio/requirements-desktop.txt', 'magnetics_studio/tests/**', '.github/workflows/magnetics-preview.yml']
   workflow_dispatch:
 permissions:
   contents: write
