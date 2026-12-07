@@ -12,6 +12,9 @@ concurrency:
 jobs:
   windows:
     runs-on: windows-latest
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
