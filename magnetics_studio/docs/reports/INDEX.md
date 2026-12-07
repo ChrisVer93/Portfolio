@@ -1,3 +1,7 @@
+# S017 / v0.9.46
+
+[Task S017 — fixed-current exterior domains](Task_S017_Loop_Domain_Report.html): exact immutable current/common-inner-mesh guards, six actual domain/order solves, independent references, all150changed executable/declaration lines explained with full code/patches/hashes/logs. Source numerical checks pass; initial Windows import failure is corrected locally/GitHub, correction CI and new executable remain pending. Empirical sensitivity, no certified bound or new application boundary feature.
+
 # S016 / v0.9.45
 
 [Task S016 — geometric corner singularity](Task_S016_Corner_Singularity_Report.html): exact polar harmonic, smooth angular energy/independent Green error identity, compatible full-space boundary lift, four real native cases, all133changed executable/declaration lines individually explained with complete code/patches/hashes/logs. No new application boundary or adaptive marking feature.
