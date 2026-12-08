@@ -1,3 +1,7 @@
+# S018 / v0.9.47
+
+[Task S018 — exact nested magnetic-field changes](Task_S018_Mesh_Difference_Report.html): exact full-volume order-zero vector-change integration, independent nested-energy identity, source/domain/geometry/field/energy guards,6actual refinement-level solves and4complete child-parent maps, all172changed executable/declaration lines explained with complete code/patches/hashes/logs. Nonmonotonic point comparisons; no absolute-error bound or higher-order marking/stopping qualification. Current publication evidence is explicit and separate from historical Windows success.
+
 # S017 / v0.9.46
 
 [Task S017 — fixed-current exterior domains](Task_S017_Loop_Domain_Report.html): exact immutable current/common-inner-mesh guards, six actual domain/order solves, independent references, all150changed executable/declaration lines explained with full code/patches/hashes/logs. Source numerical checks pass; initial Windows import failure is corrected locally/GitHub, correction CI and new executable remain pending. Empirical sensitivity, no certified bound or new application boundary feature.
