@@ -1,3 +1,7 @@
+# S019 / v0.9.48
+
+[Task S019 — finite-terminal conductor corners](Task_S019_Terminal_Corner_Report.html): eight actual3Dconductor meshes, six independent planar references, analyticalbar, real signed/current/power checks, all143added/replacement executable/declaration lines with complete code/patches/hashes/logs. Stable resistance coexists with growing sharp-edge peaks; closest contact reference changes8.29%. No closed magnetic source, local error bound or higher-order adaptation/stopping qualification. Current-source publication evidence is explicit.
+
 # S018 / v0.9.47
 
 [Task S018 — exact nested magnetic-field changes](Task_S018_Mesh_Difference_Report.html): exact full-volume order-zero vector-change integration, independent nested-energy identity, source/domain/geometry/field/energy guards,6actual refinement-level solves and4complete child-parent maps, all172changed executable/declaration lines explained with complete code/patches/hashes/logs. Nonmonotonic point comparisons; no absolute-error bound or higher-order marking/stopping qualification. Current publication evidence is explicit and separate from historical Windows success.
