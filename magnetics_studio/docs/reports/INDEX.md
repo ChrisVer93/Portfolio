@@ -1,3 +1,7 @@
+# S020 / v0.9.49
+
+[Task S020 — explicit finite rectangular return current](Task_S020_Rectangular_Return_Report.html): complete square copper loop, independent actual RT0 trace audit, exact current-to-native-cell binding, three source/six final native solves and one budget stop, seven retained preliminary cases, independent same-source Gauss-Duffy references, all192changed executable/declaration lines with full code/patches/hashes/logs. Point-field errors remain large/nonmonotonic; no accuracy bound or arbitrary open-terminal return support.
+
 # S019 / v0.9.48
 
 [Task S019 — finite-terminal conductor corners](Task_S019_Terminal_Corner_Report.html): eight actual3Dconductor meshes, six independent planar references, analyticalbar, real signed/current/power checks, all143added/replacement executable/declaration lines with complete code/patches/hashes/logs. Stable resistance coexists with growing sharp-edge peaks; closest contact reference changes8.29%. No closed magnetic source, local error bound or higher-order adaptation/stopping qualification. Current-source publication evidence is explicit.
