@@ -1,0 +1,18 @@
+"""Actual finite square-loop source, independent cubature and native magnetic transfer study."""
+import argparse,json,sys  #: Select a deliberate evidence directory and save complete reproducible numerical outcomes.
+from pathlib import Path  #: Bind imports and outputs to the delivered checkout.
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))  #: Use the unchanged application kernels from this exact source tree.
+from tools.rectangular_loop import solve_source,fit_frame,cubature  #: Construct complete finite-return sources, independent closure audits and numerical free-space references.
+from engine.loop_native import solve_native_transfer  #: Reuse the existing physical native mixed HCurl formulation without a new gauge penalty or source approximation.
+parser=argparse.ArgumentParser();parser.add_argument('output',type=Path);args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True);rows=[];sources=[];stops=[]  #: Require an explicit source-only development evidence destination and retain all accepted solves/stops.
+for n in (1,2,4):  #: Refine actual finite copper source geometry/current while keeping exact straight-sided boundaries.
+    source=solve_source(n=n);references=[cubature(source,k) for k in (3,5)];(args.output/f'source_n{n}.json').write_text(json.dumps(source)+'\n');sources.append(dict(n=n,current_A=source['terminal_current_into_conductor_A']['high'],resistance_ohm=source['resistance_ohm'],closure=source['closure_audit'],integrals=source['source_integrals'],references=references))  #: Solve each copper source once and preserve complete scalar/reconstructed fields plus independent quadrature observations.
+    for extent in ([.08,.16] if n==2 else [.08]):  #: Separate one fixed-source exterior-boundary comparison from the source-mesh sequence.
+        frame=fit_frame(source,extent);(args.output/f'frame_n{n}_D{extent}.json').write_text(json.dumps(frame)+'\n')  #: Preserve complete exact source/copper/air topology for each native solve.
+        for order in ((0,2) if extent==.08 else (2,)):  #: Compare existing lowest and higher native orders without enabling unqualified adaptive marking.
+            try:native=solve_native_transfer(frame,order)  #: Execute the actual bounded native magnetic PDE on the exact checked current and magnetic mesh.
+            except ValueError as error:  #: Preserve an explicit production-size stop without labelling an unsolved case valid.
+                if str(error)!='Native mixed loop space exceeds 45000 DOFs':raise  #: Propagate every unexpected physical, dependency or numerical failure.
+                stops.append(dict(n=n,extent_m=extent,order=order,status='budget_limit'));continue  #: Keep the unchanged native resource ceiling and record the rejected candidate separately.
+            (args.output/f'native_n{n}_D{extent}_p{order}.json').write_text(json.dumps(native)+'\n');row=dict(n=n,extent_m=extent,order=order,cells=len(frame['mesh']['elements']),mixed_dofs=native['mixed_dofs'],current_A=sources[-1]['current_A'],energy_J=native['energy_J'],inductance_H=native['energy_inductance_H'],source_gradient_compatibility=native['source_gradient_compatibility'],relative_residual=native['relative_residual'],relative_energy_identity_error=native['relative_energy_identity_error'],probes=native['probes']);rows.append(row);print(json.dumps(row),flush=True)  #: Retain complete native coefficients/fields and real source/gauge/energy/probe outcomes, including unfavorable comparisons.
+(args.output/'summary.json').write_text(json.dumps(dict(sources=sources,rows=rows,stops=stops),indent=2)+'\n')  #: Persist the complete study inventory with source changes, fixed-source domain effects and resource stops kept distinct.
