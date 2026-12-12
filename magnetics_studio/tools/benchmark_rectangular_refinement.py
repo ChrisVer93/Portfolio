@@ -1,0 +1,32 @@
+"""Actual fixed-current rectangular-loop magnetic h sequence; source-only development QA."""
+import argparse,json,math,sys  #: Select an explicit evidence destination and retain finite actual numerical observations.
+from pathlib import Path  #: Resolve this exact source tree independently of the caller's directory.
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))  #: Import unchanged application kernels and delivered QA adapters from this checkout.
+from tools.rectangular_loop import solve_source,fit_frame,cubature  #: Solve one complete finite copper return and retain independent same-source free-space references.
+from tools.rectangular_refinement import solve_checked,refine_checked  #: Bind actual native fields to exact current/mesh snapshots before residual marking.
+from tools.loop_mesh_difference import compare_nested  #: Integrate exact complete order-zero interlevel vector changes on genuine nested physical cells.
+from tools.loop_domain import fingerprint  #: Require an identical complete solved current across all domains, levels and enrichment attempts.
+parser=argparse.ArgumentParser();parser.add_argument('output',type=Path);args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True);rows=[];changes=[];enrichments=[];stops=[]  #: Keep all actual accepted solves and resource stops in one explicit source-only study inventory.
+source=solve_source(n=2);reference=[cubature(source,k) for k in (3,5)];source_sha=fingerprint(source);(args.output/'source.json').write_text(json.dumps(source)+'\n')  #: Solve copper once and retain exactly the same full RT0 current/geometry/voltage snapshot for every magnetic solve.
+for extent in (.08,.16):  #: Study separate fixed finite boxes; do not interpret their changing outer-cell sizes as a nested boundary-error bound.
+    frame=fit_frame(source,extent);previous=None;accepted=[]  #: Start each domain from the existing supported mesh and preserve accepted levels independently of later candidates.
+    for level in range(3):  #: Bound the actual h sequence to three completely solved levels per domain.
+        try:native=solve_checked(frame,0)  #: Execute the existing lowest-order native magnetic PDE on the unchanged source and current mesh.
+        except ValueError as error:  #: Preserve earlier accepted fields only for explicit production-size rejection.
+            if str(error)!='Native mixed loop space exceeds 45000 DOFs':raise  #: Propagate all unexpected source, geometry, dependency or numerical failures.
+            stops.append(dict(extent_m=extent,attempted_level=level,status='budget_limit'));break  #: Credit neither an oversized candidate nor its absent field as convergence.
+        if fingerprint(frame['source'])!=source_sha:raise ValueError('Study current changed')  #: Refuse hidden reconstruction/normalisation changes across magnetic refinement.
+        (args.output/f'frame_D{extent}_h{level}.json').write_text(json.dumps(frame)+'\n');(args.output/f'native_D{extent}_h{level}.json').write_text(json.dumps(native)+'\n')  #: Save complete physical source/mesh ownership and actual native coefficients/fields for each accepted level.
+        errors=[math.dist(p['B_T'],q)/math.sqrt(sum(x*x for x in q)) for p,q in zip(native['probes'],reference[-1]['B_T'])];row=dict(extent_m=extent,level=level,cells=len(frame['mesh']['elements']),mixed_dofs=native['mixed_dofs'],energy_J=native['energy_J'],inductance_H=native['energy_inductance_H'],source_gradient_compatibility=native['source_gradient_compatibility'],relative_energy_identity_error=native['relative_energy_identity_error'],relative_residual=native['relative_residual'],native_vs_q5_relative=errors);rows.append(row);print(json.dumps(row),flush=True)  #: Preserve genuine point-field disagreements separately from source/energy/algebraic identities.
+        if previous is not None:  #: Compare only completely solved nested levels on the same fixed physical domain and current.
+            change=compare_nested(previous[0],previous[1],frame,native);change.update(extent_m=extent,from_level=level-1,to_level=level);changes.append(change);(args.output/f'difference_D{extent}_h{level}.json').write_text(json.dumps(change)+'\n')  #: Retain exact child-parent maps, volume integrals and the independent nested-energy identity check.
+        accepted.append((frame,native));previous=frame,native  #: Keep accepted data intact while any subsequent candidate is being constructed.
+        if level==2:stops.append(dict(extent_m=extent,status='pass_limit'));break  #: Label the explicit pass cap without implying physical/local-error convergence.
+        frame,proof=refine_checked(frame,native);row['marking']=proof  #: Use actual existing residual-driven Netgen refinement with source/frame integrity checks.
+    for level in reversed(range(len(accepted))):  #: Try higher order on the newest accepted mesh that fits the unchanged mixed-space ceiling.
+        try:enriched=solve_checked(accepted[level][0],2)  #: Execute an actual order-two solve rather than extrapolating from the centroid-only order-zero fields.
+        except ValueError as error:  #: Record each genuine budget rejection before trying an earlier accepted mesh.
+            if str(error)!='Native mixed loop space exceeds 45000 DOFs':raise  #: Do not hide unsupported physics or source/geometry errors behind resource handling.
+            enrichments.append(dict(extent_m=extent,level=level,status='budget_limit'));continue  #: Keep unsolved higher-order candidates separate from valid accepted fields.
+        errors=[math.dist(p['B_T'],q)/math.sqrt(sum(x*x for x in q)) for p,q in zip(enriched['probes'],reference[-1]['B_T'])];record=dict(extent_m=extent,level=level,status='solved',mixed_dofs=enriched['mixed_dofs'],energy_J=enriched['energy_J'],native_vs_q5_relative=errors);enrichments.append(record);(args.output/f'enriched_D{extent}_h{level}.json').write_text(json.dumps(enriched)+'\n');print(json.dumps(record),flush=True);break  #: Save only the actual selected higher-order field and its own matching accepted mesh/point comparisons.
+(args.output/'summary.json').write_text(json.dumps(dict(source_sha256=source_sha,current_A=source['terminal_current_into_conductor_A']['high'],reference=reference,rows=rows,changes=changes,enrichments=enrichments,stops=stops),indent=2)+'\n')  #: Persist complete real refinement/current/reference/stop evidence with no certified field-error or production stopping claim.

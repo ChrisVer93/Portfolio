@@ -8,8 +8,7 @@ def compare_nested(coarse,first,fine,second):  #: Measure an interlevel field ch
     import numpy as np  #: Perform bounded physical containment searches over complete tetrahedra.
     if first.get('order')!=0 or second.get('order')!=0:raise ValueError('Exact constant-field comparison requires native order zero')  #: Prevent higher-order centroid samples from being mislabelled as an exact volume norm.
     if fingerprint(coarse['source'])!=fingerprint(fine['source']):raise ValueError('Solved current changed')  #: Exclude source reconstruction, excitation and faceting changes from a mesh-only comparison.
-    for key in ('radial_air_m','axial_air_m','hole_cells'):  #: Fix every physical exterior plane and central-hole partition setting.
-        if coarse['input'][key]!=fine['input'][key]:raise ValueError('Magnetic domain changed')  #: Keep boundary movement separate from refinement effects.
+    if coarse.get('input')!=fine.get('input'):raise ValueError('Magnetic domain changed')  #: Preserve the complete physical domain metadata for any supported source geometry, including rectangular loops; reject boundary or other declared model changes.
     points=[];fields=[];geometries=[]  #: Validate complete physical cell and field inventories before integrating.
     for frame,solution in ((coarse,first),(fine,second)):  #: Inspect both accepted solves independently.
         mesh=frame['mesh'];nodes=np.asarray(mesh['nodes'],dtype=float);cells=mesh['elements'];vectors=np.asarray(solution['B_at_cell_centroids_T'],dtype=float)  #: Read actual physical vertices and complete constant curl fields in tesla.
