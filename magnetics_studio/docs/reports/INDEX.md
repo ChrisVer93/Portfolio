@@ -1,3 +1,7 @@
+# S021 / v0.9.50
+
+[Task S021 — fixed-current rectangular magnetic refinement](Task_S021_Fixed_Current_Refinement_Report.html): accepted-frame/field binding, complete domain metadata guard,6actual order-zero levels and2separate enrichments,4exact interlevel comparisons,3higher-order budget rejections, all150changed executable/declaration lines with complete code/patches/hashes/logs. Point comparisons remain nonmonotonic; no true-error bound or higher-order marker/stopping qualification.
+
 # S020 / v0.9.49
 
 [Task S020 — explicit finite rectangular return current](Task_S020_Rectangular_Return_Report.html): complete square copper loop, independent actual RT0 trace audit, exact current-to-native-cell binding, three source/six final native solves and one budget stop, seven retained preliminary cases, independent same-source Gauss-Duffy references, all192changed executable/declaration lines with full code/patches/hashes/logs. Point-field errors remain large/nonmonotonic; no accuracy bound or arbitrary open-terminal return support.
