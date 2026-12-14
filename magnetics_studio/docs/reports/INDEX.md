@@ -1,3 +1,7 @@
+# S022 / v0.9.51 — finite-volume magnetic probes
+
+[Task_S022_Volume_Probe_Report.html](Task_S022_Volume_Probe_Report.html) · 14 December 2026. All163changed executable/declaration lines in10files; physical volume intersection and signed-vector integration; five focused methods including one fresh native test; six genuinely saved fields reobserved; no local accuracy or true-error bound.
+
 # S021 / v0.9.50
 
 [Task S021 — fixed-current rectangular magnetic refinement](Task_S021_Fixed_Current_Refinement_Report.html): accepted-frame/field binding, complete domain metadata guard,6actual order-zero levels and2separate enrichments,4exact interlevel comparisons,3higher-order budget rejections, all150changed executable/declaration lines with complete code/patches/hashes/logs. Point comparisons remain nonmonotonic; no true-error bound or higher-order marker/stopping qualification.
