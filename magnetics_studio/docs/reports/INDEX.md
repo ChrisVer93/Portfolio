@@ -1,3 +1,7 @@
+# S023 / v0.9.52 — fixed-interior rectangular exterior domains
+
+[Task_S023_Rectangular_Domain_Report.html](Task_S023_Rectangular_Domain_Report.html) · 15 December 2026. All158changed executable/declaration physical lines in10files;5fresh native cases, exact retained inner cells/current/probe weights,4zero-extension checks and controlled exterior-mesh sensitivities. No true-error or local accuracy qualification.
+
 # S022 / v0.9.51 — finite-volume magnetic probes
 
 [Task_S022_Volume_Probe_Report.html](Task_S022_Volume_Probe_Report.html) · 14 December 2026. All163changed executable/declaration lines in10files; physical volume intersection and signed-vector integration; five focused methods including one fresh native test; six genuinely saved fields reobserved; no local accuracy or true-error bound.
