@@ -1,3 +1,7 @@
+# S024 / v0.9.53 — fixed-source probe-air refinement
+
+[Task_S024_Probe_Air_Refinement_Report.html](Task_S024_Probe_Air_Refinement_Report.html) · 16 December 2026. All161changed executable/declaration physical lines in10files;6fresh native fields/4genuine refinements; physical boundaries/current/copper preservation; exact parent norms and actual conformity closure; local accuracy and error-reliable stopping remain unqualified.
+
 # S023 / v0.9.52 — fixed-interior rectangular exterior domains
 
 [Task_S023_Rectangular_Domain_Report.html](Task_S023_Rectangular_Domain_Report.html) · 15 December 2026. All158changed executable/declaration physical lines in10files;5fresh native cases, exact retained inner cells/current/probe weights,4zero-extension checks and controlled exterior-mesh sensitivities. No true-error or local accuracy qualification.
