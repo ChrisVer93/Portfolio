@@ -1,3 +1,7 @@
+# S025 / v0.9.54 — full polynomial volume observations
+
+[Task_S025_Polynomial_Volume_Report.html](Task_S025_Polynomial_Volume_Report.html) · 17 December 2026. All217changed executable/declaration physical lines in10files;8fresh matched-order native fields/2actual refinements; accepted-basis replay and full owning-element clipped-volume quadrature; analytical cubic moments. Centroid surrogate differs by up to8.82%; local accuracy and reliable higher-order marking/stopping remain unqualified.
+
 # S024 / v0.9.53 — fixed-source probe-air refinement
 
 [Task_S024_Probe_Air_Refinement_Report.html](Task_S024_Probe_Air_Refinement_Report.html) · 16 December 2026. All161changed executable/declaration physical lines in10files;6fresh native fields/4genuine refinements; physical boundaries/current/copper preservation; exact parent norms and actual conformity closure; local accuracy and error-reliable stopping remain unqualified.
