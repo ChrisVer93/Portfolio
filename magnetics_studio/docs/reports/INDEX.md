@@ -1,3 +1,7 @@
+# S026 / v0.9.55 — matched polynomial domain observations
+
+[Task_S026_Polynomial_Domain_Report.html](Task_S026_Polynomial_Domain_Report.html) · 18 December 2026. All129changed executable/declaration physical lines in10files;8fresh native fields at orders0/2across4boxes, exact retained inner/source/probe geometry. Boundary and stretched exterior discretisation remain mixed; local accuracy/stopping/continuum boundary convergence unqualified.
+
 # S025 / v0.9.54 — full polynomial volume observations
 
 [Task_S025_Polynomial_Volume_Report.html](Task_S025_Polynomial_Volume_Report.html) · 17 December 2026. All217changed executable/declaration physical lines in10files;8fresh matched-order native fields/2actual refinements; accepted-basis replay and full owning-element clipped-volume quadrature; analytical cubic moments. Centroid surrogate differs by up to8.82%; local accuracy and reliable higher-order marking/stopping remain unqualified.
