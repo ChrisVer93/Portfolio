@@ -1,3 +1,7 @@
+# S027 / v0.9.56 — fixed-current source and thickness refinement
+
+[Task_S027_Source_Refinement_Report.html](Task_S027_Source_Refinement_Report.html) · 19 December 2026. All150changed executable/declaration physical lines in10files;6source meshes/12fresh DCsolves, actual voltage re-solve at fixed current, independent affine-current norms and finite-volume sensitivities. No new native magnetic FEM solves; current/source/field accuracy remains unqualified.
+
 # S026 / v0.9.55 — matched polynomial domain observations
 
 [Task_S026_Polynomial_Domain_Report.html](Task_S026_Polynomial_Domain_Report.html) · 18 December 2026. All129changed executable/declaration physical lines in10files;8fresh native fields at orders0/2across4boxes, exact retained inner/source/probe geometry. Boundary and stretched exterior discretisation remain mixed; local accuracy/stopping/continuum boundary convergence unqualified.
