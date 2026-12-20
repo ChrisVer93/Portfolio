@@ -1,3 +1,7 @@
+# S028 / v0.9.57 — exact volume current projection prototype
+
+[Task_S028_Volume_Projection_Report.html](Task_S028_Volume_Projection_Report.html) · 20 December 2026. All176changed executable/declaration physical lines in10files;6exact-volume RT0projections/2matched native magnetic fields, reused DCsources, independent analytical mass/constraint/orthogonality checks. Axial/source/magnetic accuracy remains unqualified; production projection unchanged.
+
 # S027 / v0.9.56 — fixed-current source and thickness refinement
 
 [Task_S027_Source_Refinement_Report.html](Task_S027_Source_Refinement_Report.html) · 19 December 2026. All150changed executable/declaration physical lines in10files;6source meshes/12fresh DCsolves, actual voltage re-solve at fixed current, independent affine-current norms and finite-volume sensitivities. No new native magnetic FEM solves; current/source/field accuracy remains unqualified.
