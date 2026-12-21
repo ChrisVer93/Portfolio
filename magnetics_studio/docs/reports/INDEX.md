@@ -1,3 +1,7 @@
+# S029 / v0.9.58
+
+[Task_S029_Extruded_Current_Report.html](Task_S029_Extruded_Current_Report.html): independent extruded streamfunction and model-specific complementary energy enclosure; eight planar solves/six lifts/two native pilots, exact full code and180line explanations. Local/magnetic/commercial/clean-Windows qualification remains pending.
+
 # S028 / v0.9.57 — exact volume current projection prototype
 
 [Task_S028_Volume_Projection_Report.html](Task_S028_Volume_Projection_Report.html) · 20 December 2026. All176changed executable/declaration physical lines in10files;6exact-volume RT0projections/2matched native magnetic fields, reused DCsources, independent analytical mass/constraint/orthogonality checks. Axial/source/magnetic accuracy remains unqualified; production projection unchanged.
