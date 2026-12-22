@@ -1,3 +1,7 @@
+# S030 / v0.9.59
+
+[Task_S030_Oriented_Current_Report.html](Task_S030_Oriented_Current_Report.html): fixed-shape source orientation, actual DC/projection/complementary and polar-reflection checks, all167code-line explanations. Main study:8DCpasses/4projections/4references/0native magnetic fields. Production defaults and broader qualification remain unchanged.
+
 # S029 / v0.9.58
 
 [Task_S029_Extruded_Current_Report.html](Task_S029_Extruded_Current_Report.html): independent extruded streamfunction and model-specific complementary energy enclosure; eight planar solves/six lifts/two native pilots, exact full code and180line explanations. Local/magnetic/commercial/clean-Windows qualification remains pending.
