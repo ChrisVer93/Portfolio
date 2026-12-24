@@ -86,6 +86,7 @@ jobs:
         working-directory: magnetics_studio
         run: python -m unittest discover -s tests -p test_oriented_current.py -v
       - name: Verify exact oriented native source transfer
+        working-directory: magnetics_studio
         run: python -m unittest discover -s tests -p test_oriented_magnetic_frame.py -v
       - name: Build actual Windows one-folder preview
         run: python magnetics_studio/tools/build_desktop.py "${{ github.workspace }}/magnetics-build"
