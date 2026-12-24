@@ -1,0 +1,21 @@
+"""Supplemental QA: actually test distinct four-slab mirror and alternating transfers."""
+import json,math,sys  #: Retain complete signed numerical comparison and finite JSON evidence.
+from pathlib import Path  #: Locate the exact historical sources and new supplementary evidence.
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));DATA=ROOT/'sample_results/oriented_transfer_s031'  #: Use the delivered source and separate main-study evidence directory.
+from tools.oriented_magnetic_frame import oriented_frame  #: Reuse exact physical four-slab source and air matching.
+from tools.rectangular_refinement import solve_checked  #: Execute genuine native order2 transfer solves.
+from tools.polynomial_volume_probe import average_native  #: Observe full accepted curl polynomials over physical finite volumes.
+from tools.volume_probe import reference_average  #: Evaluate each current's own independent free-space observation.
+from tools.loop_domain import fingerprint,cell_keys  #: Require genuinely distinct mesh partitions and retained source identity.
+
+rows=[];frames=[];box=[[-.001,-.001,-.001],[.001,.001,.001]]  #: Keep the same physical centre-volume observer for both real four-slab orientations.
+for name in ('mirror','alternating'):  #: Unlike the two-slab patterns, these are genuinely distinct local reflection sequences.
+    source=json.loads((ROOT/f'sample_results/oriented_current_s030/source_n2_m4_{name}.json').read_text());identity=fingerprint(source);frame,proof=oriented_frame(source,[.04]);field=solve_checked(frame,2)  #: Reuse the real previously solved S030 current, exactly bind its full multi-slab cells and solve fresh native fields.
+    observation=average_native(frame,field,[box],3);reference=reference_average(source,box,5,3);native=observation['probes'][0]['B_average_T'];free=reference['B_average_T'];difference=math.dist(native,free)/math.sqrt(sum(x*x for x in free))  #: Compare the full signed centre-volume native vector with this same actual current's own numerical free-space result.
+    assert fingerprint(source)==identity==proof['source_sha256']==reference['source_sha256'] and proof['exact_copper_cells']==1152  #: Refuse any source mutation and require all four-slab physical copper tetrahedra.
+    rows.append(dict(pattern=name,source_sha256=identity,current_A=source['terminal_current_into_conductor_A']['high'],cells=len(frame['mesh']['elements']),mixed_dofs=field['mixed_dofs'],energy_J=field['energy_J'],proof=proof,observation=observation,reference=reference,relative_native_vs_own_free_space=difference));frames.append(frame)  #: Record full actual observed vectors and geometric evidence without a numerical accuracy guarantee.
+    for tag,value in (('frame',frame),('field',field)):(DATA/f'{tag}_m4_{name}.json').write_text(json.dumps(value,allow_nan=False)+'\n',encoding='utf-8')  #: Preserve complete source-bound physical geometry and genuine accepted native coefficients.
+    print(json.dumps(dict(pattern=name,cells=rows[-1]['cells'],dofs=rows[-1]['mixed_dofs'],energy_J=field['energy_J'],relative_native_vs_own_free_space=difference)),flush=True)  #: Retain exact fresh result progress.
+assert cell_keys(frames[0]['mesh'])!=cell_keys(frames[1]['mesh']) and abs(rows[0]['current_A']/rows[1]['current_A']-1)<1e-9  #: Require genuinely distinct four-slab source/mesh orientations at matched actual physical drive.
+a,b=rows;native_change=math.dist(a['observation']['probes'][0]['B_average_T'],b['observation']['probes'][0]['B_average_T'])/math.sqrt(sum(x*x for x in b['observation']['probes'][0]['B_average_T']));free_change=math.dist(a['reference']['B_average_T'],b['reference']['B_average_T'])/math.sqrt(sum(x*x for x in b['reference']['B_average_T']))  #: Separately quantify joint native source/mesh variation and same-current free-space representation variation.
+(DATA/'supplemental_m4.json').write_text(json.dumps(dict(rows=rows,actual_native_magnetic_solves=2,actual_new_DC_solves=0,actual_new_planar_solves=0,native_relative_change=native_change,free_space_relative_change=free_change,scope='Distinct four-slab source and magnetic mesh changes together; one centre observer, one boundary, not convergence or error qualification'),allow_nan=False,indent=2)+'\n',encoding='utf-8')  #: Save the separate actual supplemental study without rewriting five-field main-study counts.
