@@ -1,3 +1,7 @@
+# S031 / v0.9.60
+
+[Task_S031_Oriented_Magnetic_Transfer_Report.html](Task_S031_Oriented_Magnetic_Transfer_Report.html): exact altered source frames, seven actual native order2 fields and independent own-current free-space volume comparisons; all 173 code line explanations, source-specific CI and verification. No new production solver feature or physical/commercial convergence qualification.
+
 # S030 / v0.9.59
 
 [Task_S030_Oriented_Current_Report.html](Task_S030_Oriented_Current_Report.html): fixed-shape source orientation, actual DC/projection/complementary and polar-reflection checks, all167code-line explanations. Main study:8DCpasses/4projections/4references/0native magnetic fields. Production defaults and broader qualification remain unchanged.
