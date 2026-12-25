@@ -1,3 +1,7 @@
+# S032 / v0.9.61
+
+[Task_S032_Oriented_Magnetic_Convergence_Report.html](Task_S032_Oriented_Magnetic_Convergence_Report.html): exact fixed source, six genuine native h/p/domain fields and two DC passes;181 changed-line explanations, actual evidence and source-specific CI. Discrete sensitivities only, no continuum or commercial qualification.
+
 # S031 / v0.9.60
 
 [Task_S031_Oriented_Magnetic_Transfer_Report.html](Task_S031_Oriented_Magnetic_Transfer_Report.html): exact altered source frames, seven actual native order2 fields and independent own-current free-space volume comparisons; all 173 code line explanations, source-specific CI and verification. No new production solver feature or physical/commercial convergence qualification.
