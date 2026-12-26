@@ -1,3 +1,7 @@
+# S033 / v0.9.62
+
+[Task_S033_Coupled_Source_Comparison_Report.html](Task_S033_Coupled_Source_Comparison_Report.html): actual fresh fixed-current coarse/fine and complementary sources, six native fields, exact common mesh, all 169 changed-line explanations and scoped verification receipts. Not continuum/physical/commercial qualification.
+
 # S032 / v0.9.61
 
 [Task_S032_Oriented_Magnetic_Convergence_Report.html](Task_S032_Oriented_Magnetic_Convergence_Report.html): exact fixed source, six genuine native h/p/domain fields and two DC passes;181 changed-line explanations, actual evidence and source-specific CI. Discrete sensitivities only, no continuum or commercial qualification.
