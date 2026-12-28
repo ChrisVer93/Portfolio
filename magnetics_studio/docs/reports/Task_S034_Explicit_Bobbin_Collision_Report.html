@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Task S034 — Explicit Bobbin Collision Guard</title></head>
+<body>
+<h1>Task S034 — Explicit Bobbin Collision Guard</h1>
+<p><strong>Delivered:</strong> v0.9.63 development increment, 28 December 2026.</p>
+<h2>Objective</h2>
+<p>Complete the next P002C2C geometry-safety step by rejecting explicit source-bound bobbin sleeve/flange parts whose swept envelopes have positive-volume overlap. This is detached geometry validation; it does not alter the FEM field equations or silently merge electrical windings.</p>
+<h2>Model and assumptions</h2>
+<p>Each explicit part is represented by its existing conservative axis-aligned envelope. For centre (x,y,z), limb width <em>w</em>, path offset <em>p</em>, wall width <em>t</em>, stack depth <em>d</em>, and height <em>h</em>, the half extents are (w/2+p+t/2, d/2+p+t/2, h/2) metres. Two envelopes overlap only when all three interval intersections exceed 1e-12 m; a face/edge touch is therefore accepted. The guard is intentionally conservative and is not a manufacturing-clearance or dielectric-breakdown certificate.</p>
+<h2>Changed executable lines</h2>
+<ul>
+<li><code>_aabb</code> reads the already validated SI body dimensions and returns six finite envelope bounds.</li>
+<li><code>_positive_overlap</code> computes strict positive intersection in x, y, and z with a 1e-12 m tolerance, preserving touching parts.</li>
+<li>The <code>boxes</code> comprehension pairs each body with its envelope.</li>
+<li>The nested loop checks each unordered pair exactly once.</li>
+<li>The <code>ValueError</code> names both user part IDs so the editor/worker can report an actionable source error.</li>
+</ul>
+<h2>Actual verification</h2>
+<p><code>PYTHONPATH=s030/checkout/magnetics_studio python -m unittest s030/checkout/magnetics_studio/tests/test_bobbin_cad.py</code> passed: 2 tests, 2 passed. The tests cover positive-volume rejection and exactly-touching acceptance using the saved 3-D builder project fixture.</p>
+<h2>Limitations and next task</h2>
+<p>This does not detect curved CAD interference beyond the conservative envelopes, does not certify creepage/clearance, and does not add leads, inter-turn/section connections, native MAS layer/turn consumption, finite solved copper/terminals, nonlinear/AC, Maxwell comparison, or clean-Windows qualification. Those remain in the continuation backlog.</p>
+</body></html>
