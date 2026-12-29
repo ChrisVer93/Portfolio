@@ -48,3 +48,57 @@ def measure_ports(imported,cut):  #: Verify actual terminal faces only after STE
         if any(abs(a-b)>1e-8 for a,b in zip(normal,terminal['outward_normal'])) or abs(area-cut['area_m2'])>max(1e-18,cut['area_m2']*1e-7):raise ValueError('Slit-turn terminal area or orientation mismatch')  #: Reject reversed faces, partial cuts and wrong profile/unit scaling.
         measured.append({**terminal,'measured_area_m2':area,'measured_outward_normal':normal,'measured_centre_m':[x/1000 for x in face.Center().toTuple()]})  #: Bind terminal metadata to actual reimported surface measures, not persistent native face numbering.
     return measured  #: Face indices are deliberately not claimed stable across later CAD operations.
+
+
+def draft_connections(project):  #: Expose exact turn anchors for an explicit lead/inter-turn packet.
+    draft=draft_ports(project)
+    return {'format':'magnetics-studio.turn-connections/1','source_sha256':draft['source_sha256'],'anchors':draft['anchors'],'connections':[]}
+
+
+def connection_plan(project, packet):  #: Validate explicit connection intent without inventing solved copper or circuit behaviour.
+    draft=draft_connections(project)
+    if not isinstance(packet,dict) or set(packet)!=set(draft):
+        raise ValueError('Turn-connection packet requires format, source_sha256, anchors and connections')
+    if canonical({k:v for k,v in packet.items() if k!='connections'}) != canonical({k:v for k,v in draft.items() if k!='connections'}):
+        raise ValueError('Turn-connection source binding or anchors changed; create a new draft')
+    anchors={t['id']:t for t in draft['anchors']}
+    connections=packet['connections']
+    if not isinstance(connections,list) or not 1<=len(connections)<=64:
+        raise ValueError('Specify 1-64 explicit turn connections')
+    seen=set()
+    out=[]
+    for connection in connections:
+        if not isinstance(connection,dict) or set(connection)!={'from_turn_id','from_terminal','to_turn_id','to_terminal','kind','wire_length_m'}:
+            raise ValueError('Turn connection requires endpoint IDs, terminals, kind and wire_length_m')
+        source_id=connection['from_turn_id']
+        target_id=connection['to_turn_id']
+        if source_id not in anchors or (target_id is not None and target_id not in anchors):
+            raise ValueError('Turn connection references an unknown turn ID')
+        if connection['from_terminal'] not in ('left','right') or connection['to_terminal'] not in ('left','right','external'):
+            raise ValueError('Turn connection terminals must be left/right or an external endpoint')
+        if target_id is not None and connection['to_terminal']=='external':
+            raise ValueError('An anchored turn-to-turn connection cannot terminate at external')
+        if target_id is None and connection['to_terminal']!='external':
+            raise ValueError('An external lead must terminate at external')
+        if source_id==target_id and connection['from_terminal']==connection['to_terminal']:
+            raise ValueError('Turn connection cannot join a terminal to itself')
+        kind=connection['kind']
+        if kind not in ('lead','inter_turn','section_transition'):
+            raise ValueError('Turn connection kind must be lead, inter_turn or section_transition')
+        if kind=='lead' and target_id is not None:
+            raise ValueError('Lead connections require one external endpoint')
+        if kind!='lead' and target_id is None:
+            raise ValueError('Inter-turn and section-transition connections require two turns')
+        if kind in ('inter_turn','section_transition') and target_id is not None and anchors[source_id]['series_group']!=anchors[target_id]['series_group']:
+            raise ValueError('Inter-turn and section-transition connections must stay within one series_group')
+        length=number(connection['wire_length_m'],'Connection wire length m',0,10)
+        endpoint_key=(source_id,connection['from_terminal'])
+        other_key=(target_id,connection['to_terminal'])
+        if endpoint_key in seen or (other_key != (None,'external') and other_key in seen):
+            raise ValueError('Turn connection endpoint is already consumed')
+        seen.add(endpoint_key)
+        if other_key != (None,'external'):
+            seen.add(other_key)
+        out.append({'from_turn_id':source_id,'from_terminal':connection['from_terminal'],'to_turn_id':target_id,'to_terminal':connection['to_terminal'],'kind':kind,'wire_length_m':length,'source':copy.deepcopy(anchors[source_id]),'target':copy.deepcopy(anchors[target_id]) if target_id is not None else None})
+    return {'format':'magnetics-studio.turn-connections/1','source_sha256':draft['source_sha256'],'connections':out,'limitations':['Connections are source-bound intent metadata; no lead/inter-turn solid or circuit equation is generated','External endpoints are geometric placeholders, not FEM voltage/current terminals','Series-group checks preserve independent electrical winding identity; no display-name aliasing or automatic topology is inferred','No resistance, parasitic inductance, insulation, creepage, AC loss or commercial validation']}
+
