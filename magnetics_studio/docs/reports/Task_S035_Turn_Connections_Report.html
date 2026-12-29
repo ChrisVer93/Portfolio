@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Task S035 — Source-Bound Turn Connections</title></head>
+<body>
+<h1>Task S035 — Source-Bound Turn Connections</h1>
+<p><strong>Delivered:</strong> v0.9.64 development increment, 29 December 2026.</p>
+<h2>Objective</h2>
+<p>Advance P002C2C by adding explicit validation for lead, inter-turn, and section-transition connection intent while preserving independent winding and series-group semantics. This increment deliberately stops at source-bound metadata; it does not claim solved copper or a connected circuit network.</p>
+<h2>Physical model and assumptions</h2>
+<p>A connection joins two existing turn terminal identities (<code>left</code>/<code>right</code>) or joins one turn terminal to an <code>external</code> placeholder for a lead. The packet is bound to the exact rebuilt turn plan through its canonical source hash and anchor list. Wire length is a finite SI metadata value in the interval [0, 10] m. Inter-turn and section-transition links must remain within one canonical <code>series_group</code>; display names never create connectivity. Each terminal endpoint can be consumed once. No voltage, current, resistance, parasitic inductance, insulation, or field boundary is inferred.</p>
+<h2>Changed executable lines</h2>
+<ul>
+<li><code>draft_connections</code> reuses the existing turn-port draft and emits a detached source-bound connection packet.</li>
+<li><code>connection_plan</code> checks packet shape, source hash, immutable anchors, endpoint IDs, terminal sides, connection kind, and bounded SI length.</li>
+<li>Lead links are required to terminate at the external placeholder; inter-turn and section-transition links require two turn anchors.</li>
+<li>Series-group equality is enforced for internal links, preserving independent electrical winding identity.</li>
+<li>The endpoint set rejects duplicate consumption and returns copied source/target anchors plus explicit limitations.</li>
+</ul>
+<h2>Actual verification</h2>
+<p><code>PYTHONPATH=s030/checkout/magnetics_studio python -m unittest s030/checkout/magnetics_studio/tests/test_turn_connections.py</code> passed: 2 tests, 2 passed. The tests cover a valid lead plus inter-turn packet and duplicate terminal rejection.</p>
+<h2>Limitations and next task</h2>
+<p>No lead/inter-turn solid is generated, no circuit equations are solved, and no FEM voltage/current terminals are added. Native MAS geometric layer/turn consumption, finite solved copper/terminals, nonlinear/AC, mesh/domain/impedance/loss convergence, commercial comparisons, and clean-Windows offline qualification remain pending.</p>
+</body></html>
