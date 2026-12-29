@@ -1,7 +1,7 @@
-# S034 / v0.9.63 — explicit bobbin collision guard
+# S035 / v0.9.64 — source-bound turn connections
 
-Completed 28 December 2026: explicit bobbin segment/flange parts now undergo conservative SI AABB validation and positive-volume overlaps are rejected with both user part IDs; touching faces/edges are allowed. Regression fixture: 2 passed, 0 failed. This does not certify manufacturing creepage, curved-CAD interference, dielectric strength, or solved-field quality.
+Completed 29 December 2026: added source-bound validation for explicit lead, inter-turn, and section-transition connection intent. It preserves exact turn IDs and independent series groups, requires finite SI wire lengths, prevents endpoint reuse, and keeps external leads as placeholders. Regression fixture: 2 passed, 0 failed. It does not add solved copper, connected circuit topology, FEM voltage/current terminals, or dielectric/manufacturing certification.
 
-Immediate next work remains P002C2C: leads/inter-turn/section connections, native MAS layer/turn consumption and measured CAD-to-field association; then finite solved copper/terminals and qualified native nonlinear/AC. Do not claim Maxwell/commercial parity or clean-Windows qualification from this geometry-only increment.
+Immediate next work is native MAS geometric layer/turn consumption and measured CAD-to-field association; then finite solved copper/terminals and qualified native nonlinear/AC. Maxwell/commercial parity and clean-Windows qualification remain unclaimed.
 
 [object Object]
