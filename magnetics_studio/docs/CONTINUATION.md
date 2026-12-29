@@ -1,7 +1,7 @@
-# S034 / v0.9.63 — explicit bobbin collision guard
+# S035 / v0.9.64 — source-bound turn connections
 
-28 December 2026 checkpoint: explicit source-bound bobbin sleeve/flange geometry now computes conservative SI axis-aligned envelopes and rejects positive-volume pair overlap; exactly touching parts remain permitted. This is detached geometry validation only: no PDE, mesh, source, AC, inductance, or GUI field equation changed. The local regression fixture passed 2/2 tests (overlap rejection and touching acceptance). Report: `docs/reports/Task_S034_Explicit_Bobbin_Collision_Report.html`.
+29 December 2026 checkpoint: explicit lead, inter-turn, and section-transition connection packets now bind to the rebuilt turn plan, validate terminal identities, finite SI wire lengths, independent series-group membership, and one-use endpoints. This is metadata-only geometry/workflow validation; no solved copper, circuit equation, FEM terminal, PDE, mesh, or AC result changed. Local regression fixture passed 2/2 tests. Report: `docs/reports/Task_S035_Turn_Connections_Report.html`.
 
-The next continuation item remains P002C2C leads/inter-turn/section connections and native MAS layer/turn consumption, followed by finite solved copper/terminals and qualified nonlinear/AC with mesh/domain/impedance/loss evidence. Commercial solver comparison, clean Windows offline launch/open/save/solve/cancel/export, and final-release qualification remain pending.
+The next continuation item is native MAS geometric layer/turn consumption and CAD-to-field association, then finite solved copper/terminals and qualified native nonlinear/AC with mesh/domain/impedance/loss evidence. Commercial comparison and clean-Windows offline launch/open/save/solve/cancel/export remain pending.
 
 [object Object]
