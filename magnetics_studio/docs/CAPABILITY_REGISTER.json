@@ -1,10 +1,16 @@
 {
   "reference_release": "Maxwell 2026 R1",
   "scope": "stationary magnetics; motion deferred",
-  "implementation_release": "0.9.62",
+  "implementation_release": "0.9.64",
   "inventory_complete": false,
   "note": "Initial register; full release-specific combination audit is still pending. No feature is declared Maxwell-equivalent without reference evidence.",
   "features": [
+    {
+      "id": "explicit_turn_connections_metadata",
+      "status": "implemented_internally_verified",
+      "evidence_or_next": "Task S035; source-bound lead/inter-turn/section connection packet validation with 2 regression tests passed. Metadata only: no solved copper, circuit equation, resistance, impedance, or FEM terminal is claimed.",
+      "limitations": "External endpoints are placeholders; no connected winding topology, finite conductor solve, dielectric/creepage qualification, Maxwell benchmark, or clean-Windows qualification."
+    },
     {
       "id": "mesh_adaptive_2d_linear",
       "status": "implemented_internally_verified",
