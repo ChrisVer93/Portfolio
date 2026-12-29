@@ -1,4 +1,4 @@
-# S034 / v0.9.63
-[Task_S034_Explicit_Bobbin_Collision_Report.html](Task_S034_Explicit_Bobbin_Collision_Report.html): explicit source-bound bobbin segment/flange positive-volume collision guard; 2 regression tests passed. Geometry validation only; no FEM solver change.
+# S035 / v0.9.64
+[Task_S035_Turn_Connections_Report.html](Task_S035_Turn_Connections_Report.html): source-bound lead/inter-turn/section-transition metadata validation; 2 regression tests passed. No solved copper or FEM terminal is claimed.
 
 [object Object]
