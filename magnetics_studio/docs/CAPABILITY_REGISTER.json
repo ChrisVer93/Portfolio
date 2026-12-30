@@ -1,10 +1,16 @@
 {
   "reference_release": "Maxwell 2026 R1",
   "scope": "stationary magnetics; motion deferred",
-  "implementation_release": "0.9.64",
+  "implementation_release": "0.9.65",
   "inventory_complete": false,
   "note": "Initial register; full release-specific combination audit is still pending. No feature is declared Maxwell-equivalent without reference evidence.",
   "features": [
+    {
+      "id": "mas_field_association",
+      "status": "implemented_internally_verified",
+      "evidence_or_next": "Task S036; MAS coil geometry now carries versioned Studio source/layer/turn association for CAD-to-field traceability; 1 regression test passed.",
+      "limitations": "Association metadata only; no native MAS catalogue consumption, solved copper/terminal field source, nonlinear/AC, impedance/loss, Maxwell benchmark, or clean-Windows qualification."
+    },
     {
       "id": "explicit_turn_connections_metadata",
       "status": "implemented_internally_verified",
