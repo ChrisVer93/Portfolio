@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Task S037 — MAS Layer/Turn Consumption Guard</title></head>
+<body>
+<h1>Task S037 — MAS Layer/Turn Consumption Guard</h1>
+<p><strong>Delivered:</strong> v0.9.66 development increment, 30 December 2026.</p>
+<h2>Objective</h2>
+<p>Make the new MAS-to-Studio association operational as an internal conservation check. The exporter now verifies that every exported turn is attached to one exported layer and that per-series-group turn totals equal the declared functional winding totals.</p>
+<h2>Physical model and assumptions</h2>
+<p>The guard consumes metadata generated from the existing rounded closed-turn geometry. It uses exact Studio turn IDs, layer IDs, section IDs, and canonical series-group names. It checks uniqueness, section-to-layer attachment, layer-to-turn attachment, per-layer turn counts, and the conservation identity <em>N<sub>exported,group</sub> = N<sub>declared,group</sub></em>. No magnetic field, circuit voltage/current, resistance, or copper-loss equation is introduced.</p>
+<h2>Changed executable lines</h2>
+<ul>
+<li>Imports a counter for deterministic group and layer totals.</li>
+<li>Adds <code>consume_geometry</code>, which validates the association format and all three attachment levels.</li>
+<li>Rejects duplicate turn IDs, detached layers/turns, inconsistent row counts, and declared-versus-exported turn mismatch.</li>
+<li>Returns a versioned <code>magnetics-studio.mas-consumption/1</code> summary with section/layer/turn counts and an explicit conservation flag.</li>
+<li>Calls the guard during geometry-enabled MAS export and stores the summary beside <code>coil_geometry</code>.</li>
+</ul>
+<h2>Actual verification</h2>
+<p><code>PYTHONPATH=s030/checkout/magnetics_studio python -m unittest s030/checkout/magnetics_studio/tests/test_mas_field_association.py</code> passed: 1 test, 1 passed. The fixture exercises association identity and the new turn-conservation guard.</p>
+<h2>Limitations and next task</h2>
+<p>This is an internal mapping guard, not native PyOpenMagnetics geometry consumption. It does not create finite copper, leads, terminals, circuit topology, resistance, impedance, AC loss, or a field solve. Continue with native MAS consumption and measured CAD-to-field equivalence, then finite solved copper/terminals and qualified nonlinear/AC.</p>
+</body></html>
