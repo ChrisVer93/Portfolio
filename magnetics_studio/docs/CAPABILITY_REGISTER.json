@@ -1,10 +1,16 @@
 {
   "reference_release": "Maxwell 2026 R1",
   "scope": "stationary magnetics; motion deferred",
-  "implementation_release": "0.9.65",
+  "implementation_release": "0.9.66",
   "inventory_complete": false,
   "note": "Initial register; full release-specific combination audit is still pending. No feature is declared Maxwell-equivalent without reference evidence.",
   "features": [
+    {
+      "id": "mas_geometry_consumption_guard",
+      "status": "implemented_internally_verified",
+      "evidence_or_next": "Task S037; geometry-enabled MAS export validates section/layer/turn attachment and per-series-group turn conservation; 1 regression test passed.",
+      "limitations": "Internal association guard only; not native MAS catalogue consumption, finite solved copper, circuit topology, AC/loss solve, Maxwell benchmark, or clean-Windows qualification."
+    },
     {
       "id": "mas_field_association",
       "status": "implemented_internally_verified",
