@@ -1,4 +1,4 @@
-# S036 / v0.9.65
-[Task_S036_MAS_Field_Association_Report.html](Task_S036_MAS_Field_Association_Report.html): versioned Studio source/layer/turn association beside MAS coil geometry; 1 regression test passed. No FEM equation or field solve change.
+# S037 / v0.9.66
+[Task_S037_MAS_Consumption_Report.html](Task_S037_MAS_Consumption_Report.html): internal MAS layer/turn attachment and per-series-group turn-conservation guard; 1 regression test passed. No solver equation or field solve change.
 
 [object Object]
