@@ -1,4 +1,5 @@
 """Project Studio's E-core packing to MAS Cartesian coil geometry."""
+from collections import Counter
 from itertools import groupby  #: Split the ordered CAD paths into source sections and packed radial rows.
 from .builder import build  #: Construct a spatial geometry reference for either supported input dimension.
 from .turn_cad import turn_plan  #: Use the same rounded path coordinates and lengths as checked turn CAD.
@@ -62,7 +63,7 @@ def coil_geometry(source, functional):
                 'coordinateSystem': 'cartesian',
             })
             for turn in members:
-                studio_association['turns'].append({'studio_turn_id': turn['id'], 'studio_layer_id': section_id, 'studio_source_id': turn['source_id'], 'electrical_winding_id': turn['electrical_winding_id'], 'series_group': turn['series_group'], 'limb': turn['limb'], 'turn_in_section': turn['turn_in_section']})
+                studio_association['turns'].append({'studio_turn_id': turn['id'], 'studio_layer_id': layer_id, 'studio_source_id': turn['source_id'], 'electrical_winding_id': turn['electrical_winding_id'], 'series_group': turn['series_group'], 'limb': turn['limb'], 'turn_in_section': turn['turn_in_section']})
                 turns.append({
                     'name': turn['id'],
                     'winding': winding,
@@ -86,3 +87,50 @@ def coil_geometry(source, functional):
         'section_limbs': limb_links,
         'scope': 'Rounded closed CAD paths with explicit source/layer/turn association. No winding-window index, bobbin fit, leads, or finite-conductor field claim.',
     }
+
+def consume_geometry(mapping, functional):
+    """Check exact MAS layer/turn consumption without solving a circuit or field."""
+    association=mapping.get('studio_association')
+    if not isinstance(association,dict) or association.get('format')!='magnetics-studio.mas-field-association/1':
+        raise ValueError('MAS geometry is missing the Studio association map')
+    sections=association.get('sections',[]);layers=association.get('layers',[]);turns=association.get('turns',[])
+    layer_ids={item['studio_layer_id'] for item in layers}
+    turn_ids=[item['studio_turn_id'] for item in turns]
+    if len(turn_ids)!=len(set(turn_ids)):
+        raise ValueError('MAS geometry contains duplicate Studio turn IDs')
+    if any(item['studio_layer_id'] not in {section['studio_layer_id'] for section in sections} for item in layers):
+        raise ValueError('MAS geometry layer is detached from its Studio section')
+    if any(item['studio_layer_id'] not in layer_ids for item in turns):
+        raise ValueError('MAS geometry turn is detached from its Studio layer')
+    actual=Counter(item['series_group'] for item in turns)
+    declared=Counter(item['name'] for item in functional)
+    if actual != declared:
+        raise ValueError('MAS geometry turn conservation differs from declared winding turns')
+    by_layer=Counter(item['studio_layer_id'] for item in turns)
+    if any(by_layer[item['studio_layer_id']]!=item['turn_count'] for item in layers):
+        raise ValueError('MAS geometry layer turn count is inconsistent')
+    return {'format':'magnetics-studio.mas-consumption/1','sections':len(sections),'layers':len(layers),'turns':len(turns),'turns_by_series_group':dict(actual),'turn_conservation_ok':True,'limitations':['Consumption is an internal association/conservation guard, not native PyOpenMagnetics geometry consumption','No finite copper, circuit topology, resistance, impedance, AC loss, or field solve is created']}
+
+def consume_geometry(mapping, functional):
+    """Check exact MAS layer/turn consumption without solving a circuit or field."""
+    association=mapping.get('studio_association')
+    if not isinstance(association,dict) or association.get('format')!='magnetics-studio.mas-field-association/1':
+        raise ValueError('MAS geometry is missing the Studio association map')
+    sections=association.get('sections',[]);layers=association.get('layers',[]);turns=association.get('turns',[])
+    section_ids={item['studio_layer_id'] for item in sections}
+    layer_ids={item['studio_layer_id'] for item in layers}
+    turn_ids=[item['studio_turn_id'] for item in turns]
+    if len(turn_ids)!=len(set(turn_ids)):
+        raise ValueError('MAS geometry contains duplicate Studio turn IDs')
+    if any(item['studio_section_id'] not in section_ids for item in layers):
+        raise ValueError('MAS geometry layer is detached from its Studio section')
+    if any(item['studio_layer_id'] not in layer_ids for item in turns):
+        raise ValueError('MAS geometry turn is detached from its Studio layer')
+    actual=Counter(item['series_group'] for item in turns)
+    declared=Counter(item['name'] for item in functional)
+    if actual != declared:
+        raise ValueError('MAS geometry turn conservation differs from declared winding turns')
+    by_layer=Counter(item['studio_layer_id'] for item in turns)
+    if any(by_layer[item['studio_layer_id']]!=item['turn_count'] for item in layers):
+        raise ValueError('MAS geometry layer turn count is inconsistent')
+    return {'format':'magnetics-studio.mas-consumption/1','sections':len(sections),'layers':len(layers),'turns':len(turns),'turns_by_series_group':dict(actual),'turn_conservation_ok':True,'limitations':['Consumption is an internal association/conservation guard, not native PyOpenMagnetics geometry consumption','No finite copper, circuit topology, resistance, impedance, AC loss, or field solve is created']}
