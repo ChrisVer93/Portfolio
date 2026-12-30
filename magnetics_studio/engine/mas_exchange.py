@@ -107,10 +107,11 @@ def export_exchange(specification, options):  #: Produce checked native MAS subd
         operating = {'conditions': {'ambientTemperature': saved['material'].get('temperature_C', 25)}, 'excitationsPerWinding': excitations}  #: Retain declared temperature and winding order in a real MAS operating-point subdocument.
     packet = {'format': FORMAT, 'schema_basis': {'MAS': MAS_COMMIT, 'PEAS': PEAS_COMMIT}, 'source_sha256': hashlib.sha256(canonical(saved)).hexdigest(), 'source_specification': saved, 'options': copy.deepcopy(options), 'mas_coil': {'bobbin': bobbin, 'functionalDescription': functional}, 'current_signals': currents, 'mas_operating_point': operating, 'layer_links': links, 'scope': 'MAS coil and optional operating-point subdocuments; not a complete MAS root', 'limitations': ['Core/material/gap and insulation data remain lossless Studio recipe fields; no native MAS core/geometry mapping yet', 'Layer links preserve order/turns/limbs; they are not MAS geometric layers or winding/bobbin CAD', 'Caller bobbin/isolation declarations are not catalogue resolution or insulation certification', '64-interval cosine samples approximate a waveform; no harmonic current, voltage, loss or network is solved', 'No compatibility claim for consuming these current schema snapshots in the older pinned PyOpenMagnetics 1.7.35', 'No changed PDE, native nonlinear/AC, finite copper, matched CAD or external Maxwell validation']}  #: Keep unsupported integration claims out of the exported data itself.
     if options.get('include_geometry', False):
-        from .mas_coil_geometry import coil_geometry  #: Load geometry lazily because turn planning shares canonical JSON.
+        from .mas_coil_geometry import coil_geometry, consume_geometry  #: Load geometry lazily because turn planning shares canonical JSON.
         arrays, mapping = coil_geometry(saved, functional)
         packet['mas_coil'].update(arrays)
         packet['coil_geometry'] = mapping
+        packet['mas_geometry_consumption'] = consume_geometry(mapping, functional)
         packet['limitations'][:2] = [
             'Core/material/gap and insulation data remain lossless Studio recipe fields in this packet',
             'Geometric sections, rows and turns describe the right-hand cut through rounded closed paths. Complete bobbin and native winding-window association remain pending.',
