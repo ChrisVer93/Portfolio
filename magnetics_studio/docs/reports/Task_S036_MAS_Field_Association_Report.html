@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Task S036 — MAS Field Association</title></head>
+<body>
+<h1>Task S036 — MAS Field Association</h1>
+<p><strong>Delivered:</strong> v0.9.65 development increment, 30 December 2026.</p>
+<h2>Objective</h2>
+<p>Advance P002C2C by preserving exact Studio source, electrical-winding, series-group, limb, layer, and turn identities alongside the existing MAS coil geometry arrays. This makes CAD-to-field association reviewable without flattening independent windings or claiming that the MAS projection is already a solved field model.</p>
+<h2>Physical model and assumptions</h2>
+<p>The existing rounded closed-turn geometry remains the geometric model. For each generated section, radial layer row, and turn, the new association record stores stable Studio IDs and the declared <code>series_group</code>/<code>electrical_winding_id</code>. The association is metadata in the transform between Studio coordinates and the MAS right-hand X/Z cut; it does not alter coordinates, current signs, material laws, mesh equations, or boundary conditions.</p>
+<h2>Changed executable lines</h2>
+<ul>
+<li>Initialises a three-way association collection for sections, layers, and turns.</li>
+<li>Records each section's source, electrical winding, series group, and limb before creating its MAS conduction entry.</li>
+<li>Records each MAS layer row's Studio layer/section IDs and exact row turn count.</li>
+<li>Records every turn's Studio turn ID, source ID, electrical winding, series group, limb, and turn-in-section ordinal.</li>
+<li>Publishes the versioned <code>magnetics-studio.mas-field-association/1</code> mapping beside the unchanged MAS arrays.</li>
+<li>Updates the scope string to state that explicit source/layer/turn association is present while finite-conductor solving remains unsupported.</li>
+</ul>
+<h2>Actual verification</h2>
+<p><code>PYTHONPATH=s030/checkout/magnetics_studio python -m unittest s030/checkout/magnetics_studio/tests/test_mas_field_association.py</code> passed: 1 test, 1 passed. The fixture patches only the established geometry planner and checks exact association format, turn identity, electrical winding identity, and turn conservation at layer level.</p>
+<h2>Limitations and next task</h2>
+<p>This is not a MAS catalogue import, bobbin fit certificate, native multi-bobbin assembly, finite copper/terminal field source, nonlinear/AC solve, impedance/loss result, Maxwell benchmark, or clean-Windows qualification. Continue with native MAS layer/turn consumption and measured CAD-to-field association, then finite solved copper/terminals and qualified nonlinear/AC.</p>
+</body></html>
