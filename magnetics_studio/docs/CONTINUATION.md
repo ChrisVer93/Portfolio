@@ -1,7 +1,7 @@
-# S035 / v0.9.64 — source-bound turn connections
+# S036 / v0.9.65 — MAS field association
 
-29 December 2026 checkpoint: explicit lead, inter-turn, and section-transition connection packets now bind to the rebuilt turn plan, validate terminal identities, finite SI wire lengths, independent series-group membership, and one-use endpoints. This is metadata-only geometry/workflow validation; no solved copper, circuit equation, FEM terminal, PDE, mesh, or AC result changed. Local regression fixture passed 2/2 tests. Report: `docs/reports/Task_S035_Turn_Connections_Report.html`.
+30 December 2026 checkpoint: MAS coil geometry now carries a versioned Studio association map for sections, radial layers, and turns. Each record preserves source ID, electrical winding ID, canonical series group, limb, and turn/layer identity beside the unchanged MAS geometry arrays. One deterministic regression test passed. This is CAD-to-field traceability metadata only; no PDE, mesh, source, AC, inductance, or circuit equation changed. Report: `docs/reports/Task_S036_MAS_Field_Association_Report.html`.
 
-The next continuation item is native MAS geometric layer/turn consumption and CAD-to-field association, then finite solved copper/terminals and qualified native nonlinear/AC with mesh/domain/impedance/loss evidence. Commercial comparison and clean-Windows offline launch/open/save/solve/cancel/export remain pending.
+The next continuation item remains native MAS layer/turn consumption and measured CAD-to-field association, followed by finite solved copper/terminals and qualified native nonlinear/AC with mesh/domain/impedance/loss evidence. Commercial comparison and clean-Windows offline launch/open/save/solve/cancel/export remain pending.
 
 [object Object]
