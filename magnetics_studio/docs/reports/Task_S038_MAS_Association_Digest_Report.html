@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Task S038 — MAS Association Digest</title></head>
+<body>
+<h1>Task S038 — MAS Association Digest</h1>
+<p><strong>Delivered:</strong> v0.9.67 development increment, 31 December 2026.</p>
+<h2>Objective</h2>
+<p>Close the next small P002C2C verification gap by binding the MAS layer/turn consumption result to a deterministic digest of the Studio association map. Also repair the durable continuation/backlog documents after a transient malformed documentation tail.</p>
+<h2>Physical model and assumptions</h2>
+<p>The existing rounded closed-turn geometry and source-bound association are unchanged. The digest is SHA-256 over canonical JSON (sorted keys, compact separators, non-finite values rejected) for the section/layer/turn association. It is a provenance identity, not a physical energy, current, or field quantity.</p>
+<h2>Changed executable lines</h2>
+<ul>
+<li>Adds standard-library hashing and canonical JSON serialization.</li>
+<li>Computes <code>association_sha256</code> only after all attachment and turn-conservation checks pass.</li>
+<li>Returns the digest with the versioned MAS consumption summary, allowing downstream review to bind a projection to the exact association bytes.</li>
+<li>Restores the full durable S033 backlog/continuation text and prepends the S038 checkpoint; the malformed <code>[object Object]</code> tail is removed.</li>
+</ul>
+<h2>Actual verification</h2>
+<p><code>PYTHONPATH=s030/checkout/magnetics_studio python -m unittest s030/checkout/magnetics_studio/tests/test_mas_consumption.py -v</code> passed: 1 test, 1 passed. The test verifies turn conservation and a 64-character SHA-256 digest.</p>
+<h2>Limitations and next task</h2>
+<p>The digest does not make MAS geometry native, does not generate finite copper/leads/terminals, and does not solve a circuit or field. Native MAS consumption, measured CAD-to-field equivalence, nonlinear/AC, impedance/loss, commercial comparisons, and clean-Windows qualification remain pending.</p>
+</body></html>
