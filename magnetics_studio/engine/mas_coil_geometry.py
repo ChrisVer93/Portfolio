@@ -1,4 +1,6 @@
 """Project Studio's E-core packing to MAS Cartesian coil geometry."""
+import hashlib
+import json
 from collections import Counter
 from itertools import groupby  #: Split the ordered CAD paths into source sections and packed radial rows.
 from .builder import build  #: Construct a spatial geometry reference for either supported input dimension.
@@ -109,7 +111,8 @@ def consume_geometry(mapping, functional):
     by_layer=Counter(item['studio_layer_id'] for item in turns)
     if any(by_layer[item['studio_layer_id']]!=item['turn_count'] for item in layers):
         raise ValueError('MAS geometry layer turn count is inconsistent')
-    return {'format':'magnetics-studio.mas-consumption/1','sections':len(sections),'layers':len(layers),'turns':len(turns),'turns_by_series_group':dict(actual),'turn_conservation_ok':True,'limitations':['Consumption is an internal association/conservation guard, not native PyOpenMagnetics geometry consumption','No finite copper, circuit topology, resistance, impedance, AC loss, or field solve is created']}
+    digest=hashlib.sha256(json.dumps(association,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8')).hexdigest()
+    return {'format':'magnetics-studio.mas-consumption/1','association_sha256':digest,'sections':len(sections),'layers':len(layers),'turns':len(turns),'turns_by_series_group':dict(actual),'turn_conservation_ok':True,'limitations':['Consumption is an internal association/conservation guard, not native PyOpenMagnetics geometry consumption','No finite copper, circuit topology, resistance, impedance, AC loss, or field solve is created']}
 
 def consume_geometry(mapping, functional):
     """Check exact MAS layer/turn consumption without solving a circuit or field."""
