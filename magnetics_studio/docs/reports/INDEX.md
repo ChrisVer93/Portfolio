@@ -1,3 +1,6 @@
+# S038 / v0.9.67
+[Task_S038_MAS_Association_Digest_Report.html](Task_S038_MAS_Association_Digest_Report.html): deterministic SHA-256 digest for the validated MAS Studio association and durable checkpoint repair; 1 regression test passed.
+
 # S037 / v0.9.66
 [Task_S037_MAS_Consumption_Report.html](Task_S037_MAS_Consumption_Report.html): internal MAS layer/turn attachment and per-series-group turn-conservation guard; 1 regression test passed. No solver equation or field solve change.
 
