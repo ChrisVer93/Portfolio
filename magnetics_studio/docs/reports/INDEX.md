@@ -1,3 +1,6 @@
+# S039 / v0.9.68
+[Task_S039_MAS_Section_Conservation_Report.html](Task_S039_MAS_Section_Conservation_Report.html): section-level MAS layer-row turn conservation guard; Windows preview running.
+
 # S038 / v0.9.67
 [Task_S038_MAS_Association_Digest_Report.html](Task_S038_MAS_Association_Digest_Report.html): deterministic SHA-256 digest for the validated MAS Studio association and durable checkpoint repair; 1 regression test passed.
 
