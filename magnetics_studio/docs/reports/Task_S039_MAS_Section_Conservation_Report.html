@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Task S039 — MAS Section Turn Conservation</title></head>
+<body>
+<h1>Task S039 — MAS Section Turn Conservation</h1>
+<p><strong>Delivered:</strong> v0.9.68 development increment, 1 January 2027.</p>
+<h2>Objective</h2>
+<p>Strengthen the MAS geometry consumption guard so a partial layer export cannot pass merely because the overall winding total still matches. Each Studio section now records its declared turn count, and the consumer compares it with the sum of its exported MAS layer rows.</p>
+<h2>Physical model and assumptions</h2>
+<p>The existing rounded closed-turn representation remains unchanged. The added identity is the discrete conservation check <em>N<sub>section</sub> = Σ<sub>layers in section</sub>N<sub>layer</sub></em>, in addition to the existing per-layer and per-series-group checks. This is bookkeeping on declared turn counts, not a magnetic-field or circuit quantity.</p>
+<h2>Changed executable lines</h2>
+<ul>
+<li>Stores each section's packed turn count in the Studio association map.</li>
+<li>Sums layer-row turn counts by Studio section during consumption.</li>
+<li>Rejects any section whose layer sum differs from its declared count.</li>
+</ul>
+<h2>Verification</h2>
+<p>The existing MAS association regression fixture remains the reference for the association/consumption path; the GitHub Windows preview is running the complete test suite for the source commit. No solver equations or field results changed.</p>
+<h2>Limitations and next task</h2>
+<p>This remains an internal MAS mapping guard. It does not create native catalogue geometry, finite copper, leads, terminals, circuit topology, AC losses, or a Maxwell/commercial comparison. Clean-Windows qualification remains pending.</p>
+</body></html>
