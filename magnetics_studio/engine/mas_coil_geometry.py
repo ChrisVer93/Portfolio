@@ -33,7 +33,7 @@ def coil_geometry(source, functional):
         build_width = sources[first['source_id']]['display_build_m']
         centre = window['x1']
         section_height = window['z1'] - window['z0']
-        studio_association['sections'].append({'studio_layer_id': section_id, 'studio_source_id': first['source_id'], 'electrical_winding_id': first['electrical_winding_id'], 'series_group': first['series_group'], 'limb': first['limb']})
+        studio_association['sections'].append({'studio_layer_id': section_id, 'studio_source_id': first['source_id'], 'electrical_winding_id': first['electrical_winding_id'], 'series_group': first['series_group'], 'limb': first['limb'], 'turn_count': len(packed)})
         sections.append({
             'name': section_id,
             'type': 'conduction',
@@ -111,6 +111,9 @@ def consume_geometry(mapping, functional):
     by_layer=Counter(item['studio_layer_id'] for item in turns)
     if any(by_layer[item['studio_layer_id']]!=item['turn_count'] for item in layers):
         raise ValueError('MAS geometry layer turn count is inconsistent')
+    by_section=Counter(item['studio_section_id'] for item in layers)
+    if any(sum(item['turn_count'] for item in layers if item['studio_section_id']==section['studio_layer_id']) != section['turn_count'] for section in sections):
+        raise ValueError('MAS geometry section turn count is inconsistent')
     digest=hashlib.sha256(json.dumps(association,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8')).hexdigest()
     return {'format':'magnetics-studio.mas-consumption/1','association_sha256':digest,'sections':len(sections),'layers':len(layers),'turns':len(turns),'turns_by_series_group':dict(actual),'turn_conservation_ok':True,'limitations':['Consumption is an internal association/conservation guard, not native PyOpenMagnetics geometry consumption','No finite copper, circuit topology, resistance, impedance, AC loss, or field solve is created']}
 
