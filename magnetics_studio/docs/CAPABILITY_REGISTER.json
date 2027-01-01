@@ -1,10 +1,16 @@
 {
   "reference_release": "Maxwell 2026 R1",
   "scope": "stationary magnetics; motion deferred",
-  "implementation_release": "0.9.67",
+  "implementation_release": "0.9.68",
   "inventory_complete": false,
   "note": "Initial register; full release-specific combination audit is still pending. No feature is declared Maxwell-equivalent without reference evidence.",
   "features": [
+    {
+      "id": "mas_section_turn_conservation",
+      "status": "implemented_internally_verified",
+      "evidence_or_next": "Task S039; validates section turn totals against exported MAS layer-row sums in addition to winding totals. Windows preview running.",
+      "limitations": "Discrete metadata guard only; not native MAS catalogue consumption, finite solved copper, circuit topology, AC/loss solve, Maxwell benchmark, or clean-Windows qualification."
+    },
     {
       "id": "mas_association_digest",
       "status": "implemented_internally_verified",
