@@ -111,7 +111,6 @@ def consume_geometry(mapping, functional):
     by_layer=Counter(item['studio_layer_id'] for item in turns)
     if any(by_layer[item['studio_layer_id']]!=item['turn_count'] for item in layers):
         raise ValueError('MAS geometry layer turn count is inconsistent')
-    by_section=Counter(item['studio_section_id'] for item in layers)
     if any(sum(item['turn_count'] for item in layers if item['studio_section_id']==section['studio_layer_id']) != section['turn_count'] for section in sections):
         raise ValueError('MAS geometry section turn count is inconsistent')
     digest=hashlib.sha256(json.dumps(association,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8')).hexdigest()
