@@ -96,11 +96,15 @@ def consume_geometry(mapping, functional):
     if not isinstance(association,dict) or association.get('format')!='magnetics-studio.mas-field-association/1':
         raise ValueError('MAS geometry is missing the Studio association map')
     sections=association.get('sections',[]);layers=association.get('layers',[]);turns=association.get('turns',[])
+    section_ids={item['studio_layer_id'] for item in sections}
     layer_ids={item['studio_layer_id'] for item in layers}
     turn_ids=[item['studio_turn_id'] for item in turns]
+    if {item.get('name') for item in mapping.get('sectionsDescription',[])} != section_ids: raise ValueError('MAS section arrays are detached from Studio association')
+    if {item.get('name') for item in mapping.get('layersDescription',[])} != layer_ids: raise ValueError('MAS layer arrays are detached from Studio association')
+    if {item.get('name') for item in mapping.get('turnsDescription',[])} != set(turn_ids): raise ValueError('MAS turn arrays are detached from Studio association')
     if len(turn_ids)!=len(set(turn_ids)):
         raise ValueError('MAS geometry contains duplicate Studio turn IDs')
-    if any(item['studio_layer_id'] not in {section['studio_layer_id'] for section in sections} for item in layers):
+    if any(item['studio_section_id'] not in section_ids for item in layers):
         raise ValueError('MAS geometry layer is detached from its Studio section')
     if any(item['studio_layer_id'] not in layer_ids for item in turns):
         raise ValueError('MAS geometry turn is detached from its Studio layer')
