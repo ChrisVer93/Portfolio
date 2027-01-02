@@ -1,10 +1,16 @@
 {
   "reference_release": "Maxwell 2026 R1",
   "scope": "stationary magnetics; motion deferred",
-  "implementation_release": "0.9.68",
+  "implementation_release": "0.9.69",
   "inventory_complete": false,
   "note": "Initial register; full release-specific combination audit is still pending. No feature is declared Maxwell-equivalent without reference evidence.",
   "features": [
+    {
+      "id": "mas_array_binding",
+      "status": "implemented_internally_verified",
+      "evidence_or_next": "Task S040; validates MAS section/layer/turn description names against the Studio association map; 2 regression tests added, Windows preview running.",
+      "limitations": "Adapter/provenance guard only; not native MAS catalogue consumption, finite solved copper, circuit topology, AC/loss solve, Maxwell benchmark, or clean-Windows qualification."
+    },
     {
       "id": "mas_section_turn_conservation",
       "status": "implemented_internally_verified",
