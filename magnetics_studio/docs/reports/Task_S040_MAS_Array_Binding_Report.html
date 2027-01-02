@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Task S040 — MAS Array Binding</title></head>
+<body>
+<h1>Task S040 — MAS Array Binding</h1>
+<p><strong>Delivered:</strong> v0.9.69 development increment, 2 January 2027.</p>
+<h2>Objective</h2>
+<p>Close the next native MAS adapter gap by checking that the actual MAS <code>sectionsDescription</code>, <code>layersDescription</code>, and <code>turnsDescription</code> arrays contain exactly the names recorded in the Studio association map.</p>
+<h2>Model and assumptions</h2>
+<p>The existing MAS projection remains a right-hand X/Z geometry description of rounded closed turns. The guard compares stable names only: section names, layer-row names, and turn names must match the source-bound association sets. This is a topology/provenance check, not a field solve or circuit connection.</p>
+<h2>Changed executable lines</h2>
+<ul>
+<li>Builds the association ID sets for sections, layers, and turns.</li>
+<li>Compares those sets with the three actual MAS description arrays.</li>
+<li>Raises an actionable error when an array row is renamed, omitted, or detached before the consumption summary is returned.</li>
+<li>Retains existing per-layer, per-section, per-series-group, and digest checks.</li>
+</ul>
+<h2>Verification</h2>
+<p>Added <code>test_mas_array_binding.py</code> with two checks: matching arrays are accepted and a renamed turn row is rejected. GitHub Windows preview is running the source commit.</p>
+<h2>Limitations and next task</h2>
+<p>This remains an internal MAS adapter guard. It does not prove native PyOpenMagnetics catalogue acceptance, finite copper, circuit topology, AC/loss solving, commercial parity, or clean-Windows qualification.</p>
+</body></html>
