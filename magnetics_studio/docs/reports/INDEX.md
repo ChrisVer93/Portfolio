@@ -1,3 +1,6 @@
+# S040 / v0.9.69
+[Task_S040_MAS_Array_Binding_Report.html](Task_S040_MAS_Array_Binding_Report.html): binds actual MAS section/layer/turn arrays to Studio association IDs; 2 regression tests added.
+
 # S039 / v0.9.68
 [Task_S039_MAS_Section_Conservation_Report.html](Task_S039_MAS_Section_Conservation_Report.html): section-level MAS layer-row turn conservation guard; Windows preview running.
 
