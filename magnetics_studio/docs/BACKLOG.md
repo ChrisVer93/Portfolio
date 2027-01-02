@@ -1,7 +1,5 @@
-# S039 / v0.9.68 — MAS section turn conservation
+# S040 / v0.9.69 — MAS array binding
 
-Completed 1 January 2027: MAS consumption now checks section-level turn conservation, so exported layer rows must sum to each Studio section's declared turns as well as matching per-winding totals. Windows preview is running the source commit. This is a discrete metadata guard only; it does not create native MAS geometry, finite copper, circuit topology, or a field solve.
+Completed 2 January 2027: the MAS adapter now binds section/layer/turn array names to the Studio association map and rejects renamed or detached rows. Two regression tests were added. This is adapter/provenance validation only; it does not claim native MAS catalogue acceptance, finite copper, circuit topology, or a solved field.
 
-Immediate next work remains native MAS layer/turn consumption and measured CAD-to-field association, then finite solved copper/terminals and qualified native nonlinear/AC. Maxwell/commercial parity and clean-Windows qualification remain unclaimed.
-
-[object Object]
+Previous S039 and earlier checkpoints remain in Git history and numbered reports. Immediate next work is native MAS layer/turn consumption and measured CAD-to-field association, followed by finite solved copper/terminals and qualified native nonlinear/AC. Maxwell/commercial parity and clean-Windows qualification remain unclaimed.
